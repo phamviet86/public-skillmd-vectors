@@ -1,0 +1,28 @@
+{
+  "id": "scalars/literal-block",
+  "title": "Literal block scalar",
+  "tests": "Line breaks are kept, and colons and hashes are text.",
+  "level": "load",
+  "tags": [
+    "block-scalar"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#812-literal-style",
+      "quote": "Inside literal scalars, all (indented) characters are considered to be content, including white space characters."
+    },
+    {
+      "url": "https://yaml.org/spec/1.2.2/#8112-block-chomping-indicator",
+      "quote": "the final line break character is preserved in the scalar’s content."
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Use when: reviewing code.\n# Not a comment.\n"
+    }
+  }
+}

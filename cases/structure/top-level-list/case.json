@@ -1,0 +1,28 @@
+{
+  "id": "structure/top-level-list",
+  "title": "Frontmatter is a list",
+  "tests": "Fields need a mapping.",
+  "level": "load",
+  "tags": [
+    "shape"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#skill-md-format",
+      "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    },
+    {
+      "url": "https://yaml.org/spec/1.2.2/#21-collections",
+      "quote": "Mappings use a colon and space (“: ”) to mark each key/value pair."
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "not-a-mapping",
+      "invalid-yaml"
+    ]
+  }
+}

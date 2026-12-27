@@ -1,0 +1,32 @@
+{
+  "id": "structure/no-space-after-colon",
+  "title": "No space after the key colon",
+  "tests": "\"name:demo-skill\" is one piece of text, not a key and a value.",
+  "level": "load",
+  "tags": [
+    "colon"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#21-collections",
+      "quote": "Mappings use a colon and space (“: ”) to mark each key/value pair."
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "invalid-yaml",
+      "not-a-mapping"
+    ]
+  },
+  "lenient": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages."
+    },
+    "note": "A loader that splits lines on the first colon recovers both fields."
+  }
+}

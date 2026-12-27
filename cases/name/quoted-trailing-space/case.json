@@ -1,0 +1,47 @@
+{
+  "id": "name/quoted-trailing-space",
+  "title": "Space inside the quotes",
+  "tests": "Whether white space at the end of a quoted name makes it invalid.",
+  "level": "rules",
+  "tags": [
+    "name",
+    "quotes",
+    "whitespace"
+  ],
+  "directory": "demo-skill",
+  "spec": "unclear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#name-field",
+      "quote": "May only contain unicode lowercase alphanumeric characters (a-z, 0-9) and hyphens (-)"
+    },
+    {
+      "url": "https://yaml.org/spec/1.2.2/#731-double-quoted-style",
+      "quote": "The double-quoted style is specified by surrounding “\"” indicators."
+    }
+  ],
+  "expected": {
+    "verdict": "unclear",
+    "why": "The quotes make the space part of the value, and a space is not an allowed character. The specification does not say whether a loader trims the value before checking it.",
+    "readings": [
+      {
+        "id": "literal",
+        "verdict": "invalid",
+        "reasons": [
+          "bad-name",
+          "name-directory-mismatch"
+        ],
+        "why": "The value is checked as written."
+      },
+      {
+        "id": "trimmed",
+        "verdict": "valid",
+        "fields": {
+          "name": "demo-skill",
+          "description": "Formats commit messages. Use when writing a commit."
+        },
+        "why": "White space around the value is removed first."
+      }
+    ]
+  }
+}

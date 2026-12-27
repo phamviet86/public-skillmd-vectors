@@ -1,0 +1,31 @@
+{
+  "id": "name/leading-hyphen",
+  "title": "Hyphen at the start",
+  "tests": "A name must not start with a hyphen.",
+  "level": "rules",
+  "tags": [
+    "name"
+  ],
+  "directory": "-demo",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#name-field",
+      "quote": "Must not start or end with a hyphen (-)"
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "bad-name"
+    ]
+  },
+  "lenient": {
+    "verdict": "valid",
+    "fields": {
+      "name": "-demo",
+      "description": "Formats commit messages. Use when writing a commit."
+    },
+    "note": "A loader may warn and still load the skill."
+  }
+}

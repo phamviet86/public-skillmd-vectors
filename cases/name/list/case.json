@@ -1,0 +1,29 @@
+{
+  "id": "name/list",
+  "title": "Name is a list",
+  "tests": "A sequence is not a string of characters in any YAML schema.",
+  "level": "rules",
+  "tags": [
+    "name",
+    "types"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#name-field",
+      "quote": "May only contain unicode lowercase alphanumeric characters (a-z, 0-9) and hyphens (-)"
+    },
+    {
+      "url": "https://agentskills.io/specification#name-field",
+      "quote": "Must be 1-64 characters"
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "wrong-type",
+      "bad-name"
+    ]
+  }
+}

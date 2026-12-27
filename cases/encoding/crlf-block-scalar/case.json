@@ -1,0 +1,30 @@
+{
+  "id": "encoding/crlf-block-scalar",
+  "title": "CRLF inside a literal scalar",
+  "tests": "Line breaks inside a scalar become single line feeds.",
+  "level": "load",
+  "tags": [
+    "block-scalar",
+    "bytes",
+    "crlf"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#54-line-break-characters",
+      "quote": "Each such line break must be parsed into a single line feed character."
+    },
+    {
+      "url": "https://yaml.org/spec/1.2.2/#812-literal-style",
+      "quote": "Inside literal scalars, all (indented) characters are considered to be content, including white space characters."
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "First line.\nSecond line.\n"
+    }
+  }
+}

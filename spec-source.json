@@ -1,0 +1,18 @@
+{
+  "agent_skills": {
+    "url": "https://agentskills.io/specification",
+    "repository": "https://github.com/agentskills/agentskills",
+    "commit": "83021e2be457a9b6679148719c1f6074f0ad975e",
+    "path": "docs/specification.mdx",
+    "last_changed": "2026-08-04",
+    "read_on": "2026-12-27"
+  },
+  "client_guide": {
+    "url": "https://agentskills.io/client-implementation/adding-skills-support",
+    "path": "docs/client-implementation/adding-skills-support.mdx"
+  },
+  "yaml": {
+    "url": "https://yaml.org/spec/1.2.2/",
+    "version": "1.2.2"
+  }
+}

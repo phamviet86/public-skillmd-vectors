@@ -1,0 +1,24 @@
+{
+  "id": "scalars/trailing-spaces",
+  "title": "Spaces after a plain value",
+  "tests": "White space at the end of a plain value is not content.",
+  "level": "load",
+  "tags": [
+    "whitespace"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#733-plain-style",
+      "quote": "All leading and trailing white space characters are excluded from the content."
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages. Use when writing a commit."
+    }
+  }
+}

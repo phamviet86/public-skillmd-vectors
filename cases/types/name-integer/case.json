@@ -1,0 +1,58 @@
+{
+  "id": "types/name-integer",
+  "title": "Name made of digits, unquoted",
+  "tests": "A plain 123 is an integer in the YAML core schema.",
+  "level": "load",
+  "tags": [
+    "types"
+  ],
+  "directory": "123",
+  "spec": "unclear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#1032-tag-resolution",
+      "quote": "the scalar is resolved to tag:yaml.org,2002:str (that is, considered to be a string)."
+    },
+    {
+      "url": "https://yaml.org/spec/1.2.2/#chapter-10-recommended-schemas",
+      "quote": "A YAML schema is a combination of a set of tags and a mechanism for resolving non-specific tags."
+    },
+    {
+      "url": "https://agentskills.io/specification#name-field",
+      "quote": "May only contain unicode lowercase alphanumeric characters (a-z, 0-9) and hyphens (-)"
+    }
+  ],
+  "expected": {
+    "verdict": "unclear",
+    "why": "The Agent Skills specification asks for YAML but names neither a YAML version nor a schema, so it does not say whether this plain scalar is a string.",
+    "readings": [
+      {
+        "id": "string",
+        "verdict": "valid",
+        "fields": {
+          "name": "123",
+          "description": "Formats commit messages. Use when writing a commit."
+        },
+        "why": "The value is read as text."
+      },
+      {
+        "id": "native",
+        "verdict": "valid",
+        "fields": {
+          "name": 123,
+          "description": "Formats commit messages. Use when writing a commit."
+        },
+        "why": "The loader returns the number 123."
+      },
+      {
+        "id": "reject",
+        "verdict": "invalid",
+        "reasons": [
+          "wrong-type",
+          "bad-name"
+        ],
+        "why": "The value is not a string, so the file is invalid."
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "optional/allowed-tools-string",
+  "title": "Tools separated by spaces",
+  "tests": "The form shown in the specification.",
+  "level": "rules",
+  "tags": [
+    "allowed-tools"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#allowed-tools-field",
+      "quote": "A space-separated string of tools that are pre-approved to run"
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages. Use when writing a commit.",
+      "allowed-tools": "Bash(git:*) Bash(jq:*) Read"
+    }
+  }
+}

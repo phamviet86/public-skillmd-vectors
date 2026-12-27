@@ -1,0 +1,25 @@
+{
+  "id": "scalars/double-quoted-escapes",
+  "title": "Escapes in double quotes",
+  "tests": "Escape sequences are decoded.",
+  "level": "load",
+  "tags": [
+    "escapes",
+    "quotes"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#731-double-quoted-style",
+      "quote": "The double-quoted style is specified by surrounding “\"” indicators."
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Prints \"ok\"\nand é."
+    }
+  }
+}

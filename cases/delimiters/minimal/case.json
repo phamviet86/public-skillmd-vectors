@@ -1,0 +1,29 @@
+{
+  "id": "delimiters/minimal",
+  "title": "Smallest useful skill",
+  "tests": "Baseline: two plain fields and a body.",
+  "level": "load",
+  "tags": [
+    "baseline"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#skill-md-format",
+      "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    },
+    {
+      "url": "https://agentskills.io/client-implementation/adding-skills-support#frontmatter-extraction",
+      "quote": "Everything after the closing ---, trimmed, is the skill’s body content."
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages. Use when writing a commit."
+    },
+    "body": "# Demo\n\nFollow the steps."
+  }
+}

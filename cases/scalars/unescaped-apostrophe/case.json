@@ -1,0 +1,31 @@
+{
+  "id": "scalars/unescaped-apostrophe",
+  "title": "Apostrophe that ends a single-quoted value",
+  "tests": "The apostrophe closes the value and the rest of the line is left over.",
+  "level": "load",
+  "tags": [
+    "quotes"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#732-single-quoted-style",
+      "quote": "within a single-quoted scalar, such characters need to be repeated."
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "invalid-yaml"
+    ]
+  },
+  "lenient": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Checks the user's draft."
+    },
+    "note": "A loader may take the text between the outer quotes."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "name/too-long",
+  "title": "Name of 65 characters",
+  "tests": "65 is over the limit.",
+  "level": "rules",
+  "tags": [
+    "length",
+    "name"
+  ],
+  "directory": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#name-field",
+      "quote": "Must be 1-64 characters"
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "too-long"
+    ]
+  },
+  "lenient": {
+    "verdict": "valid",
+    "fields": {
+      "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "description": "Formats commit messages. Use when writing a commit."
+    },
+    "note": "The client guide says to warn and load."
+  }
+}

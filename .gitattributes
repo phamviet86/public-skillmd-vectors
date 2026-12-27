@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# These files are test data. Git must never change a byte of them.
+cases/**/SKILL.md -text
+vectors.json linguist-generated=true -diff
+RESULTS.md linguist-generated=true

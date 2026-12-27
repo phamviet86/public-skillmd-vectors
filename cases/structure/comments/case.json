@@ -1,0 +1,24 @@
+{
+  "id": "structure/comments",
+  "title": "Comment lines and a trailing comment",
+  "tests": "Comments are not part of any value.",
+  "level": "load",
+  "tags": [
+    "comments"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#66-comments",
+      "quote": "Comments must be separated from other tokens by white space characters."
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages. Use when writing a commit."
+    }
+  }
+}

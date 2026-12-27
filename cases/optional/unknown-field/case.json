@@ -1,0 +1,40 @@
+{
+  "id": "optional/unknown-field",
+  "title": "Field the specification does not list",
+  "tests": "Whether an extra top-level field makes the file invalid.",
+  "level": "rules",
+  "tags": [
+    "unknown-fields"
+  ],
+  "directory": "demo-skill",
+  "spec": "unclear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#metadata-field",
+      "quote": "Clients can use this to store additional properties not defined by the Agent Skills spec"
+    }
+  ],
+  "expected": {
+    "verdict": "unclear",
+    "why": "The specification lists six fields and offers metadata for other properties. It does not say that other top-level fields are forbidden.",
+    "readings": [
+      {
+        "id": "ignore",
+        "verdict": "valid",
+        "fields": {
+          "name": "demo-skill",
+          "description": "Formats commit messages. Use when writing a commit."
+        },
+        "why": "The field is ignored or passed through."
+      },
+      {
+        "id": "reject",
+        "verdict": "invalid",
+        "reasons": [
+          "unknown-field"
+        ],
+        "why": "Only listed fields are allowed."
+      }
+    ]
+  }
+}

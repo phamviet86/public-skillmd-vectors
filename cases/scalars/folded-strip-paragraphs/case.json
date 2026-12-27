@@ -1,0 +1,28 @@
+{
+  "id": "scalars/folded-strip-paragraphs",
+  "title": "Folded scalar with a blank line",
+  "tests": "A blank line becomes one line feed, and \"-\" removes the final line break.",
+  "level": "load",
+  "tags": [
+    "block-scalar"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#65-line-folding",
+      "quote": "If a line break is followed by an empty line, it is trimmed; the first line break is discarded and the rest are retained as content."
+    },
+    {
+      "url": "https://yaml.org/spec/1.2.2/#8112-block-chomping-indicator",
+      "quote": "the final line break and any trailing empty lines are excluded from the scalar’s content."
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Reviews code.\nUse when a pull request is open."
+    }
+  }
+}

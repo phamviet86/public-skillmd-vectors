@@ -1,0 +1,29 @@
+{
+  "id": "delimiters/dashes-in-comment",
+  "title": "Comment line made of hyphens",
+  "tests": "A comment such as \"# --- fields ---\" does not close the frontmatter.",
+  "level": "load",
+  "tags": [
+    "comments",
+    "dashes"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#66-comments",
+      "quote": "Comments must be separated from other tokens by white space characters."
+    },
+    {
+      "url": "https://yaml.org/spec/1.2.2/#912-document-markers",
+      "quote": "the actual content lines are therefore forbidden to begin with either of these markers."
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages. Use when writing a commit."
+    }
+  }
+}

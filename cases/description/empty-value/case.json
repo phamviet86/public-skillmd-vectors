@@ -1,0 +1,30 @@
+{
+  "id": "description/empty-value",
+  "title": "Key with no value",
+  "tests": "Null and the empty string both fail the rule of at least one character.",
+  "level": "rules",
+  "tags": [
+    "description",
+    "null"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#description-field",
+      "quote": "Must be 1-1024 characters"
+    },
+    {
+      "url": "https://agentskills.io/specification#frontmatter",
+      "quote": "Max 1024 characters. Non-empty."
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "empty-value",
+      "wrong-type",
+      "missing-field"
+    ]
+  }
+}

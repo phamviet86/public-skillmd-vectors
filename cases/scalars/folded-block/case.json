@@ -1,0 +1,28 @@
+{
+  "id": "scalars/folded-block",
+  "title": "Folded block scalar",
+  "tests": "Single line breaks become spaces.",
+  "level": "load",
+  "tags": [
+    "block-scalar"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#65-line-folding",
+      "quote": "the line break is converted to a single space"
+    },
+    {
+      "url": "https://yaml.org/spec/1.2.2/#8112-block-chomping-indicator",
+      "quote": "the final line break character is preserved in the scalar’s content."
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Reviews code. Use when: a pull request is open.\n"
+    }
+  }
+}

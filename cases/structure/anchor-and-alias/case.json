@@ -1,0 +1,32 @@
+{
+  "id": "structure/anchor-and-alias",
+  "title": "Anchor and alias",
+  "tests": "The alias stands for the anchored value.",
+  "level": "load",
+  "tags": [
+    "aliases",
+    "metadata"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#71-alias-nodes",
+      "quote": "The alias refers to the most recent preceding node having the same anchor."
+    },
+    {
+      "url": "https://agentskills.io/specification#metadata-field",
+      "quote": "A map from string keys to string values"
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages.",
+      "metadata": {
+        "summary": "Formats commit messages."
+      }
+    }
+  }
+}

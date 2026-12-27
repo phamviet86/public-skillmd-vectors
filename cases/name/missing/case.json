@@ -1,0 +1,32 @@
+{
+  "id": "name/missing",
+  "title": "No name field",
+  "tests": "name is required.",
+  "level": "rules",
+  "tags": [
+    "name",
+    "required"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#name-field",
+      "quote": "The required name field:"
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "missing-field"
+    ]
+  },
+  "lenient": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages. Use when writing a commit."
+    },
+    "note": "A loader may use the directory name."
+  }
+}

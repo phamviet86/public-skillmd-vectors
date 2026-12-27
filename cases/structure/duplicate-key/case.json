@@ -1,0 +1,31 @@
+{
+  "id": "structure/duplicate-key",
+  "title": "Same key twice",
+  "tests": "Mapping keys must be unique.",
+  "level": "load",
+  "tags": [
+    "duplicate-keys"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#321-representation-graph",
+      "quote": "their keys are unordered and must be unique."
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "invalid-yaml"
+    ]
+  },
+  "lenient": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Second text."
+    },
+    "note": "Many YAML libraries keep the last value. Some keep the first."
+  }
+}

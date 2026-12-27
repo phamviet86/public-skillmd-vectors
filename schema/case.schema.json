@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/phamviet86/public-skillmd-vectors/main/schema/case.schema.json",
+  "title": "SKILL.md test case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "tests", "level", "tags", "directory", "spec", "references", "expected"],
+  "properties": {
+    "id": { "description": "Same as the path under cases/.", "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "tests": { "description": "What the case checks.", "type": "string", "minLength": 1 },
+    "level": {
+      "description": "load: finding the frontmatter and parsing YAML. rules: the constraints on fields.",
+      "enum": ["load", "rules"]
+    },
+    "tags": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9.-]+$" } },
+    "directory": { "description": "Name of the directory the skill is stored in.", "type": "string", "minLength": 1 },
+    "spec": { "enum": ["clear", "unclear"] },
+    "references": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "quote"],
+        "properties": {
+          "url": { "type": "string", "pattern": "^https://(agentskills\\.io|yaml\\.org)/.+#.+$" },
+          "quote": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "expected": { "type": "object" },
+    "lenient": {
+      "description": "Optional. What a forgiving loader may recover. Never used for the verdict.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict", "fields", "note"],
+      "properties": {
+        "verdict": { "const": "valid" },
+        "fields": { "$ref": "#/$defs/fields" },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "if": { "properties": { "spec": { "const": "clear" } } },
+  "then": { "properties": { "expected": { "$ref": "#/$defs/result" } } },
+  "else": {
+    "not": { "required": ["lenient"] },
+    "properties": {
+      "expected": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["verdict", "why", "readings"],
+        "properties": {
+          "verdict": { "const": "unclear" },
+          "why": { "type": "string", "minLength": 1 },
+          "readings": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "$ref": "#/$defs/result",
+              "required": ["id", "why"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "not": { "const": "other" } },
+                "why": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {},
+        "description": {},
+        "license": {},
+        "compatibility": {},
+        "metadata": {},
+        "allowed-tools": {}
+      }
+    },
+    "reason": {
+      "enum": [
+        "invalid-encoding",
+        "no-frontmatter",
+        "unclosed-frontmatter",
+        "invalid-yaml",
+        "not-a-mapping",
+        "missing-field",
+        "wrong-type",
+        "empty-value",
+        "too-long",
+        "bad-name",
+        "name-directory-mismatch",
+        "unknown-field"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "required": ["verdict"],
+      "oneOf": [
+        {
+          "required": ["fields"],
+          "properties": {
+            "verdict": { "const": "valid" },
+            "fields": { "$ref": "#/$defs/fields" },
+            "body": { "type": "string" },
+            "reasons": false
+          }
+        },
+        {
+          "required": ["reasons"],
+          "properties": {
+            "verdict": { "const": "invalid" },
+            "reasons": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/reason" } },
+            "fields": false,
+            "body": false
+          }
+        }
+      ]
+    }
+  }
+}

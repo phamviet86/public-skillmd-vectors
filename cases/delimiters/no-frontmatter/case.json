@@ -1,0 +1,21 @@
+{
+  "id": "delimiters/no-frontmatter",
+  "title": "Markdown only",
+  "tests": "The file has a body but no frontmatter.",
+  "level": "load",
+  "tags": [],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#skill-md-format",
+      "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "no-frontmatter"
+    ]
+  }
+}

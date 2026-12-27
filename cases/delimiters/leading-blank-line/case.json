@@ -1,0 +1,44 @@
+{
+  "id": "delimiters/leading-blank-line",
+  "title": "Blank line before the opening delimiter",
+  "tests": "Whether frontmatter must begin at the first byte.",
+  "level": "load",
+  "tags": [
+    "whitespace"
+  ],
+  "directory": "demo-skill",
+  "spec": "unclear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#skill-md-format",
+      "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    },
+    {
+      "url": "https://agentskills.io/client-implementation/adding-skills-support#frontmatter-extraction",
+      "quote": "Find the opening --- at the start of the file and the closing --- after it."
+    }
+  ],
+  "expected": {
+    "verdict": "unclear",
+    "why": "The specification does not say that frontmatter starts at the first byte. The client guide does, but it describes how to build a client and is not the format definition.",
+    "readings": [
+      {
+        "id": "first-byte",
+        "verdict": "invalid",
+        "reasons": [
+          "no-frontmatter"
+        ],
+        "why": "Frontmatter counts only when --- opens the file."
+      },
+      {
+        "id": "skip-blank",
+        "verdict": "valid",
+        "fields": {
+          "name": "demo-skill",
+          "description": "Formats commit messages. Use when writing a commit."
+        },
+        "why": "Blank lines before the opening delimiter are skipped."
+      }
+    ]
+  }
+}

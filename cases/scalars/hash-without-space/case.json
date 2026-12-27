@@ -1,0 +1,28 @@
+{
+  "id": "scalars/hash-without-space",
+  "title": "Hash inside a word",
+  "tests": "A hash with no space before it is text.",
+  "level": "load",
+  "tags": [
+    "comments"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#733-plain-style",
+      "quote": "Plain scalars must never contain the “: ” and “ #” character combinations."
+    },
+    {
+      "url": "https://yaml.org/spec/1.2.2/#66-comments",
+      "quote": "Comments must be separated from other tokens by white space characters."
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Reviews C# and F# code."
+    }
+  }
+}

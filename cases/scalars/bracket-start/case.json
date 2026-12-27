@@ -1,0 +1,31 @@
+{
+  "id": "scalars/bracket-start",
+  "title": "Value that starts with a bracket",
+  "tests": "\"[beta]\" opens a flow sequence, and the text after it is left over.",
+  "level": "load",
+  "tags": [
+    "indicators"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#733-plain-style",
+      "quote": "Plain scalars must not begin with most indicators, as this would cause ambiguity with other YAML constructs."
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "invalid-yaml"
+    ]
+  },
+  "lenient": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "[beta] Formats commit messages."
+    },
+    "note": "A loader may quote the value and retry."
+  }
+}

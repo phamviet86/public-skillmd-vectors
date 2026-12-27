@@ -1,0 +1,31 @@
+{
+  "id": "scalars/unescaped-double-quotes",
+  "title": "Double quotes inside double quotes",
+  "tests": "The second quote closes the value and the rest of the line is left over.",
+  "level": "load",
+  "tags": [
+    "quotes"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#731-double-quoted-style",
+      "quote": "The double-quoted style is specified by surrounding “\"” indicators."
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "invalid-yaml"
+    ]
+  },
+  "lenient": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Runs when the user says \"ship it\" in chat."
+    },
+    "note": "A loader may take the text between the outer quotes."
+  }
+}

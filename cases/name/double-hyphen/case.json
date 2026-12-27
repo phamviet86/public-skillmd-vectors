@@ -1,0 +1,31 @@
+{
+  "id": "name/double-hyphen",
+  "title": "Two hyphens in a row",
+  "tests": "Consecutive hyphens are not allowed.",
+  "level": "rules",
+  "tags": [
+    "name"
+  ],
+  "directory": "demo--skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#name-field",
+      "quote": "Must not contain consecutive hyphens (--)"
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "bad-name"
+    ]
+  },
+  "lenient": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo--skill",
+      "description": "Formats commit messages. Use when writing a commit."
+    },
+    "note": "A loader may warn and still load the skill."
+  }
+}

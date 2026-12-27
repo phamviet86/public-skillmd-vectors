@@ -1,0 +1,35 @@
+{
+  "id": "structure/tab-indentation",
+  "title": "Tab used as indentation",
+  "tests": "Tabs may not indent a nested mapping.",
+  "level": "load",
+  "tags": [
+    "metadata",
+    "tabs"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#61-indentation-spaces",
+      "quote": "tab characters must not be used in indentation"
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "invalid-yaml"
+    ]
+  },
+  "lenient": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages. Use when writing a commit.",
+      "metadata": {
+        "author": "example-org"
+      }
+    },
+    "note": "A loader may replace leading tabs with spaces and retry."
+  }
+}

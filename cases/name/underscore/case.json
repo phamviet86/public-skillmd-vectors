@@ -1,0 +1,31 @@
+{
+  "id": "name/underscore",
+  "title": "Underscore",
+  "tests": "An underscore is not a letter, a digit or a hyphen.",
+  "level": "rules",
+  "tags": [
+    "name"
+  ],
+  "directory": "demo_skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#name-field",
+      "quote": "May only contain unicode lowercase alphanumeric characters (a-z, 0-9) and hyphens (-)"
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "bad-name"
+    ]
+  },
+  "lenient": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo_skill",
+      "description": "Formats commit messages. Use when writing a commit."
+    },
+    "note": "A loader may warn and still load the skill."
+  }
+}

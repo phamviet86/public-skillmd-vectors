@@ -1,0 +1,35 @@
+{
+  "id": "types/metadata-quoted-values",
+  "title": "Quoted version, boolean and date",
+  "tests": "Quoted values are strings in every YAML version.",
+  "level": "load",
+  "tags": [
+    "metadata",
+    "quotes",
+    "types"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#731-double-quoted-style",
+      "quote": "The double-quoted style is specified by surrounding “\"” indicators."
+    },
+    {
+      "url": "https://agentskills.io/specification#metadata-field",
+      "quote": "A map from string keys to string values"
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages. Use when writing a commit.",
+      "metadata": {
+        "version": "1.10",
+        "sync": "on",
+        "released": "2026-01-02"
+      }
+    }
+  }
+}

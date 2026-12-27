@@ -1,0 +1,25 @@
+{
+  "id": "encoding/crlf",
+  "title": "CRLF line endings",
+  "tests": "A file saved with CRLF gives the same fields as one with LF, with no carriage return left in a value.",
+  "level": "load",
+  "tags": [
+    "bytes",
+    "crlf"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#54-line-break-characters",
+      "quote": "Each such line break must be parsed into a single line feed character."
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages. Use when writing a commit."
+    }
+  }
+}

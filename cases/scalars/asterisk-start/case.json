@@ -1,0 +1,36 @@
+{
+  "id": "scalars/asterisk-start",
+  "title": "Value that starts with an asterisk",
+  "tests": "\"*Important*\" is read as an alias to an anchor that does not exist.",
+  "level": "load",
+  "tags": [
+    "aliases",
+    "indicators"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#733-plain-style",
+      "quote": "Plain scalars must not begin with most indicators, as this would cause ambiguity with other YAML constructs."
+    },
+    {
+      "url": "https://yaml.org/spec/1.2.2/#71-alias-nodes",
+      "quote": "It is an error for an alias node to use an anchor that does not previously occur in the document."
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "invalid-yaml"
+    ]
+  },
+  "lenient": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "*Important* formats commit messages."
+    },
+    "note": "A loader may quote the value and retry."
+  }
+}

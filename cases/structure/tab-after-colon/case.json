@@ -1,0 +1,24 @@
+{
+  "id": "structure/tab-after-colon",
+  "title": "Tab between colon and value",
+  "tests": "White space between tokens may be a tab.",
+  "level": "load",
+  "tags": [
+    "tabs"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#62-separation-spaces",
+      "quote": "such white space may safely include tab characters."
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages. Use when writing a commit."
+    }
+  }
+}

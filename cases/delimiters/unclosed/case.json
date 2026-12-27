@@ -1,0 +1,26 @@
+{
+  "id": "delimiters/unclosed",
+  "title": "Closing delimiter is missing",
+  "tests": "Without a closing delimiter there is no point where the frontmatter ends and the Markdown content starts.",
+  "level": "load",
+  "tags": [],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#skill-md-format",
+      "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    },
+    {
+      "url": "https://agentskills.io/client-implementation/adding-skills-support#frontmatter-extraction",
+      "quote": "Find the opening --- at the start of the file and the closing --- after it."
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "unclosed-frontmatter",
+      "invalid-yaml"
+    ]
+  }
+}

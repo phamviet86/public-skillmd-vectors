@@ -1,0 +1,29 @@
+{
+  "id": "encoding/many-scripts",
+  "title": "Text in many scripts and an emoji",
+  "tests": "Text outside ASCII passes through unchanged, including right-to-left scripts and combining marks.",
+  "level": "load",
+  "tags": [
+    "bytes",
+    "non-ascii"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#52-character-encodings",
+      "quote": "a YAML processor must support the UTF-8 and UTF-16 character encodings."
+    },
+    {
+      "url": "https://agentskills.io/specification#description-field",
+      "quote": "Must be 1-1024 characters"
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Summarizes text: Tiếng Việt, Русский, العربية, עברית, हिन्दी, ไทย, 中文, 日本語, 한국어 📄."
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "optional/metadata-nested",
+  "title": "Mapping inside metadata",
+  "tests": "Metadata values must be strings.",
+  "level": "rules",
+  "tags": [
+    "metadata",
+    "types"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#metadata-field",
+      "quote": "A map from string keys to string values"
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "wrong-type"
+    ]
+  },
+  "lenient": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages. Use when writing a commit.",
+      "metadata": {
+        "tool": {
+          "level": "high"
+        }
+      }
+    },
+    "note": "A loader may keep the nested mapping."
+  }
+}

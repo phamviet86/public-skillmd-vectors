@@ -1,0 +1,24 @@
+{
+  "id": "scalars/single-quoted-apostrophe",
+  "title": "Doubled apostrophe in single quotes",
+  "tests": "In a single-quoted value '' stands for one apostrophe.",
+  "level": "load",
+  "tags": [
+    "quotes"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#732-single-quoted-style",
+      "quote": "within a single-quoted scalar, such characters need to be repeated."
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Checks the user's draft: tone and length."
+    }
+  }
+}

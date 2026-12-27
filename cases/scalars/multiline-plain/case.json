@@ -1,0 +1,28 @@
+{
+  "id": "scalars/multiline-plain",
+  "title": "Plain value over two lines",
+  "tests": "An indented next line continues the value.",
+  "level": "load",
+  "tags": [
+    "multiline"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#65-line-folding",
+      "quote": "the line break is converted to a single space"
+    },
+    {
+      "url": "https://yaml.org/spec/1.2.2/#733-plain-style",
+      "quote": "All leading and trailing white space characters are excluded from the content."
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Reviews code when a pull request is open."
+    }
+  }
+}

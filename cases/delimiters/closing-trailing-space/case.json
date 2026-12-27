@@ -1,0 +1,45 @@
+{
+  "id": "delimiters/closing-trailing-space",
+  "title": "Spaces after the closing delimiter",
+  "tests": "Whether \"---\" followed by two spaces closes the frontmatter.",
+  "level": "load",
+  "tags": [
+    "whitespace"
+  ],
+  "directory": "demo-skill",
+  "spec": "unclear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#skill-md-format",
+      "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    },
+    {
+      "url": "https://agentskills.io/client-implementation/adding-skills-support#frontmatter-extraction",
+      "quote": "Find the opening --- at the start of the file and the closing --- after it."
+    }
+  ],
+  "expected": {
+    "verdict": "unclear",
+    "why": "The specification shows --- in its examples but does not define the delimiter line, so trailing spaces are not covered.",
+    "readings": [
+      {
+        "id": "closes",
+        "verdict": "valid",
+        "fields": {
+          "name": "demo-skill",
+          "description": "Formats commit messages. Use when writing a commit."
+        },
+        "why": "Trailing white space on the delimiter line is ignored."
+      },
+      {
+        "id": "does-not-close",
+        "verdict": "invalid",
+        "reasons": [
+          "unclosed-frontmatter",
+          "invalid-yaml"
+        ],
+        "why": "Only a line that is exactly --- closes the frontmatter."
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "delimiters/close-at-eof",
+  "title": "Closing delimiter is the last byte",
+  "tests": "The file ends right after the closing ---, with no newline and an empty body. The minimal example of the specification has no body.",
+  "level": "load",
+  "tags": [
+    "body",
+    "eof"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#skill-md-format",
+      "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    },
+    {
+      "url": "https://agentskills.io/specification#body-content",
+      "quote": "There are no format restrictions."
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages. Use when writing a commit."
+    },
+    "body": ""
+  }
+}

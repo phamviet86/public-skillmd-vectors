@@ -1,0 +1,23 @@
+{
+  "id": "delimiters/empty-file",
+  "title": "Empty file",
+  "tests": "A file of zero bytes has no frontmatter.",
+  "level": "load",
+  "tags": [
+    "empty"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#skill-md-format",
+      "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "no-frontmatter"
+    ]
+  }
+}

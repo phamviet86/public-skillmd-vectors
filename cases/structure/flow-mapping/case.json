@@ -1,0 +1,33 @@
+{
+  "id": "structure/flow-mapping",
+  "title": "Flow style metadata",
+  "tests": "Braces are another way to write the same mapping.",
+  "level": "load",
+  "tags": [
+    "flow",
+    "metadata"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#742-flow-mappings",
+      "quote": "Flow mappings are denoted by surrounding “{” and “}” characters."
+    },
+    {
+      "url": "https://agentskills.io/specification#metadata-field",
+      "quote": "A map from string keys to string values"
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages. Use when writing a commit.",
+      "metadata": {
+        "author": "example-org",
+        "version": "1.0"
+      }
+    }
+  }
+}

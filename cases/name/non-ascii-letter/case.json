@@ -1,0 +1,41 @@
+{
+  "id": "name/non-ascii-letter",
+  "title": "Lowercase letter outside a-z",
+  "tests": "Whether é counts as a lowercase letter.",
+  "level": "rules",
+  "tags": [
+    "name",
+    "non-ascii"
+  ],
+  "directory": "café-menu",
+  "spec": "unclear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#name-field",
+      "quote": "May only contain unicode lowercase alphanumeric characters (a-z, 0-9) and hyphens (-)"
+    }
+  ],
+  "expected": {
+    "verdict": "unclear",
+    "why": "The rule says \"unicode lowercase alphanumeric characters\", then lists only a-z and 0-9 in brackets. The two halves disagree for é.",
+    "readings": [
+      {
+        "id": "unicode",
+        "verdict": "valid",
+        "fields": {
+          "name": "café-menu",
+          "description": "Formats commit messages. Use when writing a commit."
+        },
+        "why": "Any Unicode lowercase letter is allowed."
+      },
+      {
+        "id": "ascii",
+        "verdict": "invalid",
+        "reasons": [
+          "bad-name"
+        ],
+        "why": "Only a-z and 0-9 are allowed."
+      }
+    ]
+  }
+}

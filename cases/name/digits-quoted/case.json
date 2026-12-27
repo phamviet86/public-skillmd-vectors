@@ -1,0 +1,29 @@
+{
+  "id": "name/digits-quoted",
+  "title": "Quoted digits",
+  "tests": "Digits are allowed, and the quotes make the value a string.",
+  "level": "rules",
+  "tags": [
+    "name",
+    "quotes"
+  ],
+  "directory": "123",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#name-field",
+      "quote": "May only contain unicode lowercase alphanumeric characters (a-z, 0-9) and hyphens (-)"
+    },
+    {
+      "url": "https://yaml.org/spec/1.2.2/#731-double-quoted-style",
+      "quote": "The double-quoted style is specified by surrounding “\"” indicators."
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "123",
+      "description": "Formats commit messages. Use when writing a commit."
+    }
+  }
+}

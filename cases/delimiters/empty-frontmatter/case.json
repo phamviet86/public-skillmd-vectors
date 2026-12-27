@@ -1,0 +1,30 @@
+{
+  "id": "delimiters/empty-frontmatter",
+  "title": "Nothing between the delimiters",
+  "tests": "Both required fields are missing.",
+  "level": "rules",
+  "tags": [
+    "empty"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#name-field",
+      "quote": "The required name field:"
+    },
+    {
+      "url": "https://agentskills.io/specification#description-field",
+      "quote": "The required description field:"
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "missing-field",
+      "not-a-mapping",
+      "no-frontmatter",
+      "invalid-yaml"
+    ]
+  }
+}

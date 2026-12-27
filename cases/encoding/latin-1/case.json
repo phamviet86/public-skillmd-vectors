@@ -1,0 +1,36 @@
+{
+  "id": "encoding/latin-1",
+  "title": "Byte that is not UTF-8",
+  "tests": "The description holds the single byte E9 (é in Latin-1). With no byte order mark the stream is UTF-8, and this byte sequence is not.",
+  "level": "load",
+  "tags": [
+    "bytes"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#52-character-encodings",
+      "quote": "a YAML processor must support the UTF-8 and UTF-16 character encodings."
+    },
+    {
+      "url": "https://yaml.org/spec/1.2.2/#52-character-encodings",
+      "quote": "Otherwise, the stream must begin with an ASCII character."
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "invalid-encoding",
+      "invalid-yaml"
+    ]
+  },
+  "lenient": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Reviews caf� menus."
+    },
+    "note": "A loader may decode with replacement characters. The text is damaged but the skill loads."
+  }
+}

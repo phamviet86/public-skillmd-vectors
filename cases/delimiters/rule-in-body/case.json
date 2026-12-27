@@ -1,0 +1,30 @@
+{
+  "id": "delimiters/rule-in-body",
+  "title": "Thematic break in the body",
+  "tests": "A --- line in the body belongs to the body.",
+  "level": "load",
+  "tags": [
+    "body",
+    "dashes"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#body-content",
+      "quote": "There are no format restrictions."
+    },
+    {
+      "url": "https://agentskills.io/client-implementation/adding-skills-support#frontmatter-extraction",
+      "quote": "Everything after the closing ---, trimmed, is the skill’s body content."
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages. Use when writing a commit."
+    },
+    "body": "First part.\n\n---\n\nSecond part."
+  }
+}

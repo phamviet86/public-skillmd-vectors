@@ -1,0 +1,41 @@
+{
+  "id": "optional/allowed-tools-commas",
+  "title": "Tools separated by commas",
+  "tests": "Whether a comma-separated string is a valid value.",
+  "level": "rules",
+  "tags": [
+    "allowed-tools"
+  ],
+  "directory": "demo-skill",
+  "spec": "unclear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#allowed-tools-field",
+      "quote": "A space-separated string of tools that are pre-approved to run"
+    }
+  ],
+  "expected": {
+    "verdict": "unclear",
+    "why": "The value is a string and contains a space, but the names end in commas. The specification does not define what a tool name may contain.",
+    "readings": [
+      {
+        "id": "accept",
+        "verdict": "valid",
+        "fields": {
+          "name": "demo-skill",
+          "description": "Formats commit messages. Use when writing a commit.",
+          "allowed-tools": "Read, Grep"
+        },
+        "why": "Any string is accepted as it is."
+      },
+      {
+        "id": "reject",
+        "verdict": "invalid",
+        "reasons": [
+          "wrong-type"
+        ],
+        "why": "The value is not a space-separated list of tools."
+      }
+    ]
+  }
+}

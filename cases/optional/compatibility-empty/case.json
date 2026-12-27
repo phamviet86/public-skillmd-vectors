@@ -1,0 +1,32 @@
+{
+  "id": "optional/compatibility-empty",
+  "title": "Empty compatibility",
+  "tests": "The field is present and has no characters, so it is under the minimum of 1.",
+  "level": "rules",
+  "tags": [
+    "compatibility",
+    "length"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#compatibility-field",
+      "quote": "Must be 1-500 characters if provided"
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "empty-value"
+    ]
+  },
+  "lenient": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages. Use when writing a commit."
+    },
+    "note": "A loader may treat the field as absent."
+  }
+}

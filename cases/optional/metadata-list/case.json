@@ -1,0 +1,32 @@
+{
+  "id": "optional/metadata-list",
+  "title": "Metadata is a list",
+  "tests": "metadata must be a map.",
+  "level": "rules",
+  "tags": [
+    "metadata",
+    "types"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#metadata-field",
+      "quote": "A map from string keys to string values"
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "wrong-type"
+    ]
+  },
+  "lenient": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages. Use when writing a commit."
+    },
+    "note": "A loader may drop the field."
+  }
+}

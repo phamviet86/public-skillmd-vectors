@@ -1,0 +1,31 @@
+{
+  "id": "name/uppercase",
+  "title": "Uppercase letters",
+  "tests": "Only lowercase is allowed.",
+  "level": "rules",
+  "tags": [
+    "name"
+  ],
+  "directory": "Demo-Skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#name-field",
+      "quote": "May only contain unicode lowercase alphanumeric characters (a-z, 0-9) and hyphens (-)"
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "bad-name"
+    ]
+  },
+  "lenient": {
+    "verdict": "valid",
+    "fields": {
+      "name": "Demo-Skill",
+      "description": "Formats commit messages. Use when writing a commit."
+    },
+    "note": "A loader may warn and still load the skill."
+  }
+}

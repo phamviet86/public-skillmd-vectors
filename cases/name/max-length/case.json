@@ -1,0 +1,25 @@
+{
+  "id": "name/max-length",
+  "title": "Name of 64 characters",
+  "tests": "64 is allowed.",
+  "level": "rules",
+  "tags": [
+    "length",
+    "name"
+  ],
+  "directory": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#name-field",
+      "quote": "Must be 1-64 characters"
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "description": "Formats commit messages. Use when writing a commit."
+    }
+  }
+}

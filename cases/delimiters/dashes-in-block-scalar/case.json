@@ -1,0 +1,29 @@
+{
+  "id": "delimiters/dashes-in-block-scalar",
+  "title": "Indented \"---\" line inside a block scalar",
+  "tests": "An indented --- line is content of the literal scalar. Only a line that begins with --- is a marker.",
+  "level": "load",
+  "tags": [
+    "block-scalar",
+    "dashes"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#812-literal-style",
+      "quote": "Inside literal scalars, all (indented) characters are considered to be content, including white space characters."
+    },
+    {
+      "url": "https://yaml.org/spec/1.2.2/#912-document-markers",
+      "quote": "the actual content lines are therefore forbidden to begin with either of these markers."
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Splits files on\n---\nlines.\n"
+    }
+  }
+}

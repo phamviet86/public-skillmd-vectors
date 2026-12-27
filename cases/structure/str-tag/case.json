@@ -1,0 +1,32 @@
+{
+  "id": "structure/str-tag",
+  "title": "Explicit string tag",
+  "tests": "The !!str tag makes the value a string in every YAML version.",
+  "level": "load",
+  "tags": [
+    "metadata",
+    "tags"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#691-node-tags",
+      "quote": "A tag is denoted by the “!” indicator."
+    },
+    {
+      "url": "https://agentskills.io/specification#metadata-field",
+      "quote": "A map from string keys to string values"
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages. Use when writing a commit.",
+      "metadata": {
+        "version": "1.10"
+      }
+    }
+  }
+}

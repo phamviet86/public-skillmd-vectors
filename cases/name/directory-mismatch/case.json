@@ -1,0 +1,31 @@
+{
+  "id": "name/directory-mismatch",
+  "title": "Name differs from the directory",
+  "tests": "The skill is stored in a directory called other-skill.",
+  "level": "rules",
+  "tags": [
+    "name"
+  ],
+  "directory": "other-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#name-field",
+      "quote": "Must match the parent directory name"
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "name-directory-mismatch"
+    ]
+  },
+  "lenient": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages. Use when writing a commit."
+    },
+    "note": "The client guide says to warn and load."
+  }
+}

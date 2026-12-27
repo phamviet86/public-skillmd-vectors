@@ -1,0 +1,66 @@
+{
+  "id": "types/metadata-null",
+  "title": "Key with no value",
+  "tests": "An empty value is null in the YAML core schema and an empty string in the failsafe schema.",
+  "level": "load",
+  "tags": [
+    "metadata",
+    "null",
+    "types"
+  ],
+  "directory": "demo-skill",
+  "spec": "unclear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#1032-tag-resolution",
+      "quote": "the scalar is resolved to tag:yaml.org,2002:str (that is, considered to be a string)."
+    },
+    {
+      "url": "https://yaml.org/spec/1.2.2/#chapter-10-recommended-schemas",
+      "quote": "A YAML schema is a combination of a set of tags and a mechanism for resolving non-specific tags."
+    },
+    {
+      "url": "https://agentskills.io/specification#metadata-field",
+      "quote": "A map from string keys to string values"
+    }
+  ],
+  "expected": {
+    "verdict": "unclear",
+    "why": "The Agent Skills specification asks for YAML but names neither a YAML version nor a schema, so it does not say whether this plain scalar is a string.",
+    "readings": [
+      {
+        "id": "string",
+        "verdict": "valid",
+        "fields": {
+          "name": "demo-skill",
+          "description": "Formats commit messages. Use when writing a commit.",
+          "metadata": {
+            "author": ""
+          }
+        },
+        "why": "The value is read as text."
+      },
+      {
+        "id": "native",
+        "verdict": "valid",
+        "fields": {
+          "name": "demo-skill",
+          "description": "Formats commit messages. Use when writing a commit.",
+          "metadata": {
+            "author": null
+          }
+        },
+        "why": "The loader returns null."
+      },
+      {
+        "id": "reject",
+        "verdict": "invalid",
+        "reasons": [
+          "wrong-type",
+          "bad-name"
+        ],
+        "why": "The value is not a string, so the file is invalid."
+      }
+    ]
+  }
+}

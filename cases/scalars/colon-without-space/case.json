@@ -1,0 +1,24 @@
+{
+  "id": "scalars/colon-without-space",
+  "title": "Colon with no space after it",
+  "tests": "A colon inside a URL or a time is ordinary text.",
+  "level": "load",
+  "tags": [
+    "colon"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#733-plain-style",
+      "quote": "Plain scalars must never contain the “: ” and “ #” character combinations."
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Reads https://example.com/feed at 09:30 daily."
+    }
+  }
+}

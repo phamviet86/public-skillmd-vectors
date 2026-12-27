@@ -1,0 +1,66 @@
+{
+  "id": "types/metadata-on",
+  "title": "Unquoted on",
+  "tests": "on is a boolean in YAML 1.1 and a string in the YAML 1.2 core schema.",
+  "level": "load",
+  "tags": [
+    "metadata",
+    "types",
+    "yaml-1.1"
+  ],
+  "directory": "demo-skill",
+  "spec": "unclear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#1032-tag-resolution",
+      "quote": "the scalar is resolved to tag:yaml.org,2002:str (that is, considered to be a string)."
+    },
+    {
+      "url": "https://yaml.org/spec/1.2.2/#chapter-10-recommended-schemas",
+      "quote": "A YAML schema is a combination of a set of tags and a mechanism for resolving non-specific tags."
+    },
+    {
+      "url": "https://agentskills.io/specification#metadata-field",
+      "quote": "A map from string keys to string values"
+    }
+  ],
+  "expected": {
+    "verdict": "unclear",
+    "why": "The Agent Skills specification asks for YAML but names neither a YAML version nor a schema, so it does not say whether this plain scalar is a string.",
+    "readings": [
+      {
+        "id": "string",
+        "verdict": "valid",
+        "fields": {
+          "name": "demo-skill",
+          "description": "Formats commit messages. Use when writing a commit.",
+          "metadata": {
+            "sync": "on"
+          }
+        },
+        "why": "The value is read as text."
+      },
+      {
+        "id": "native",
+        "verdict": "valid",
+        "fields": {
+          "name": "demo-skill",
+          "description": "Formats commit messages. Use when writing a commit.",
+          "metadata": {
+            "sync": true
+          }
+        },
+        "why": "The loader returns true, as YAML 1.1 does."
+      },
+      {
+        "id": "reject",
+        "verdict": "invalid",
+        "reasons": [
+          "wrong-type",
+          "bad-name"
+        ],
+        "why": "The value is not a string, so the file is invalid."
+      }
+    ]
+  }
+}

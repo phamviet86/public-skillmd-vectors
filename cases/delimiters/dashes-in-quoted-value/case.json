@@ -1,0 +1,29 @@
+{
+  "id": "delimiters/dashes-in-quoted-value",
+  "title": "\"---\" inside a quoted value",
+  "tests": "Three hyphens in the middle of a line are text, not a delimiter.",
+  "level": "load",
+  "tags": [
+    "dashes",
+    "quotes"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#skill-md-format",
+      "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    },
+    {
+      "url": "https://yaml.org/spec/1.2.2/#912-document-markers",
+      "quote": "the actual content lines are therefore forbidden to begin with either of these markers."
+    }
+  ],
+  "expected": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Read --- separated receipts."
+    }
+  }
+}

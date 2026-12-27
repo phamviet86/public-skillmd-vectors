@@ -1,0 +1,46 @@
+{
+  "id": "description/whitespace-only",
+  "title": "Three quoted spaces",
+  "tests": "Whether spaces alone count as a description.",
+  "level": "rules",
+  "tags": [
+    "description",
+    "whitespace"
+  ],
+  "directory": "demo-skill",
+  "spec": "unclear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#description-field",
+      "quote": "Must be 1-1024 characters"
+    },
+    {
+      "url": "https://agentskills.io/specification#frontmatter",
+      "quote": "Max 1024 characters. Non-empty."
+    }
+  ],
+  "expected": {
+    "verdict": "unclear",
+    "why": "Three spaces are three characters, so the length rule is met. The specification does not say whether white space is trimmed before the non-empty check.",
+    "readings": [
+      {
+        "id": "trimmed",
+        "verdict": "invalid",
+        "reasons": [
+          "empty-value",
+          "missing-field"
+        ],
+        "why": "After trimming nothing is left."
+      },
+      {
+        "id": "literal",
+        "verdict": "valid",
+        "fields": {
+          "name": "demo-skill",
+          "description": "   "
+        },
+        "why": "Three characters are within 1-1024."
+      }
+    ]
+  }
+}

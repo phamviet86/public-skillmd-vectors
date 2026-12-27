@@ -1,0 +1,45 @@
+{
+  "id": "encoding/bom",
+  "title": "UTF-8 byte order mark",
+  "tests": "Whether a byte order mark may precede the opening delimiter.",
+  "level": "load",
+  "tags": [
+    "bom",
+    "bytes"
+  ],
+  "directory": "demo-skill",
+  "spec": "unclear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#skill-md-format",
+      "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    },
+    {
+      "url": "https://yaml.org/spec/1.2.2/#52-character-encodings",
+      "quote": "Byte order marks may appear at the start of any document"
+    }
+  ],
+  "expected": {
+    "verdict": "unclear",
+    "why": "YAML allows a byte order mark at the start of a document. The Agent Skills specification does not say whether one may come before the frontmatter delimiter.",
+    "readings": [
+      {
+        "id": "strip-bom",
+        "verdict": "valid",
+        "fields": {
+          "name": "demo-skill",
+          "description": "Formats commit messages. Use when writing a commit."
+        },
+        "why": "The mark is removed before the delimiter is looked for."
+      },
+      {
+        "id": "not-frontmatter",
+        "verdict": "invalid",
+        "reasons": [
+          "no-frontmatter"
+        ],
+        "why": "The first characters are not ---."
+      }
+    ]
+  }
+}

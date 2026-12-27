@@ -1,0 +1,28 @@
+{
+  "id": "description/missing",
+  "title": "No description field",
+  "tests": "description is required. The client guide tells even lenient loaders to skip such a skill.",
+  "level": "rules",
+  "tags": [
+    "description",
+    "required"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification#description-field",
+      "quote": "The required description field:"
+    },
+    {
+      "url": "https://agentskills.io/client-implementation/adding-skills-support#lenient-validation",
+      "quote": "Description is missing or empty → skip the skill"
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "missing-field"
+    ]
+  }
+}

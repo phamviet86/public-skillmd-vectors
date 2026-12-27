@@ -1,0 +1,31 @@
+{
+  "id": "scalars/backtick-start",
+  "title": "Value that starts with a backtick",
+  "tests": "The backtick is reserved and cannot start a plain value.",
+  "level": "load",
+  "tags": [
+    "indicators"
+  ],
+  "directory": "demo-skill",
+  "spec": "clear",
+  "references": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/#53-indicator-characters",
+      "quote": "are reserved for future use."
+    }
+  ],
+  "expected": {
+    "verdict": "invalid",
+    "reasons": [
+      "invalid-yaml"
+    ]
+  },
+  "lenient": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "`git` helper for commits."
+    },
+    "note": "A loader may quote the value and retry."
+  }
+}

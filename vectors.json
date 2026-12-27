@@ -1,0 +1,2815 @@
+{
+ "format": 1,
+ "spec_source": {
+  "agent_skills": {
+   "url": "https://agentskills.io/specification",
+   "repository": "https://github.com/agentskills/agentskills",
+   "commit": "83021e2be457a9b6679148719c1f6074f0ad975e",
+   "path": "docs/specification.mdx",
+   "last_changed": "2026-08-04",
+   "read_on": "2026-12-27"
+  },
+  "client_guide": {
+   "url": "https://agentskills.io/client-implementation/adding-skills-support",
+   "path": "docs/client-implementation/adding-skills-support.mdx"
+  },
+  "yaml": {
+   "url": "https://yaml.org/spec/1.2.2/",
+   "version": "1.2.2"
+  }
+ },
+ "cases": [
+  {
+   "id": "delimiters/close-at-eof",
+   "title": "Closing delimiter is the last byte",
+   "tests": "The file ends right after the closing ---, with no newline and an empty body. The minimal example of the specification has no body.",
+   "level": "load",
+   "tags": [
+    "body",
+    "eof"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#skill-md-format",
+     "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    },
+    {
+     "url": "https://agentskills.io/specification#body-content",
+     "quote": "There are no format restrictions."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit."
+    },
+    "body": ""
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgotLS0="
+  },
+  {
+   "id": "delimiters/closing-trailing-space",
+   "title": "Spaces after the closing delimiter",
+   "tests": "Whether \"---\" followed by two spaces closes the frontmatter.",
+   "level": "load",
+   "tags": [
+    "whitespace"
+   ],
+   "directory": "demo-skill",
+   "spec": "unclear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#skill-md-format",
+     "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    },
+    {
+     "url": "https://agentskills.io/client-implementation/adding-skills-support#frontmatter-extraction",
+     "quote": "Find the opening --- at the start of the file and the closing --- after it."
+    }
+   ],
+   "expected": {
+    "verdict": "unclear",
+    "why": "The specification shows --- in its examples but does not define the delimiter line, so trailing spaces are not covered.",
+    "readings": [
+     {
+      "id": "closes",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": "Formats commit messages. Use when writing a commit."
+      },
+      "why": "Trailing white space on the delimiter line is ignored."
+     },
+     {
+      "id": "does-not-close",
+      "verdict": "invalid",
+      "reasons": [
+       "unclosed-frontmatter",
+       "invalid-yaml"
+      ],
+      "why": "Only a line that is exactly --- closes the frontmatter."
+     }
+    ]
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgotLS0gIAojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
+  },
+  {
+   "id": "delimiters/dashes-in-block-scalar",
+   "title": "Indented \"---\" line inside a block scalar",
+   "tests": "An indented --- line is content of the literal scalar. Only a line that begins with --- is a marker.",
+   "level": "load",
+   "tags": [
+    "block-scalar",
+    "dashes"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#812-literal-style",
+     "quote": "Inside literal scalars, all (indented) characters are considered to be content, including white space characters."
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#912-document-markers",
+     "quote": "the actual content lines are therefore forbidden to begin with either of these markers."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Splits files on\n---\nlines.\n"
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IHwKICBTcGxpdHMgZmlsZXMgb24KICAtLS0KICBsaW5lcy4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "delimiters/dashes-in-comment",
+   "title": "Comment line made of hyphens",
+   "tests": "A comment such as \"# --- fields ---\" does not close the frontmatter.",
+   "level": "load",
+   "tags": [
+    "comments",
+    "dashes"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#66-comments",
+     "quote": "Comments must be separated from other tokens by white space characters."
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#912-document-markers",
+     "quote": "the actual content lines are therefore forbidden to begin with either of these markers."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit."
+    }
+   },
+   "skill_md_base64": "LS0tCiMgLS0tIGZpZWxkcyAtLS0KbmFtZTogZGVtby1za2lsbApkZXNjcmlwdGlvbjogRm9ybWF0cyBjb21taXQgbWVzc2FnZXMuIFVzZSB3aGVuIHdyaXRpbmcgYSBjb21taXQuCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
+  },
+  {
+   "id": "delimiters/dashes-in-plain-value",
+   "title": "\"---\" inside a plain value",
+   "tests": "Three hyphens in the middle of a line are text, not a delimiter.",
+   "level": "load",
+   "tags": [
+    "dashes"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#skill-md-format",
+     "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#912-document-markers",
+     "quote": "the actual content lines are therefore forbidden to begin with either of these markers."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Read --- separated receipts."
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IFJlYWQgLS0tIHNlcGFyYXRlZCByZWNlaXB0cy4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "delimiters/dashes-in-quoted-value",
+   "title": "\"---\" inside a quoted value",
+   "tests": "Three hyphens in the middle of a line are text, not a delimiter.",
+   "level": "load",
+   "tags": [
+    "dashes",
+    "quotes"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#skill-md-format",
+     "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#912-document-markers",
+     "quote": "the actual content lines are therefore forbidden to begin with either of these markers."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Read --- separated receipts."
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ICJSZWFkIC0tLSBzZXBhcmF0ZWQgcmVjZWlwdHMuIgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "delimiters/empty-file",
+   "title": "Empty file",
+   "tests": "A file of zero bytes has no frontmatter.",
+   "level": "load",
+   "tags": [
+    "empty"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#skill-md-format",
+     "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "no-frontmatter"
+    ]
+   },
+   "skill_md_base64": ""
+  },
+  {
+   "id": "delimiters/empty-frontmatter",
+   "title": "Nothing between the delimiters",
+   "tests": "Both required fields are missing.",
+   "level": "rules",
+   "tags": [
+    "empty"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#name-field",
+     "quote": "The required name field:"
+    },
+    {
+     "url": "https://agentskills.io/specification#description-field",
+     "quote": "The required description field:"
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "missing-field",
+     "not-a-mapping",
+     "no-frontmatter",
+     "invalid-yaml"
+    ]
+   },
+   "skill_md_base64": "LS0tCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
+  },
+  {
+   "id": "delimiters/leading-blank-line",
+   "title": "Blank line before the opening delimiter",
+   "tests": "Whether frontmatter must begin at the first byte.",
+   "level": "load",
+   "tags": [
+    "whitespace"
+   ],
+   "directory": "demo-skill",
+   "spec": "unclear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#skill-md-format",
+     "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    },
+    {
+     "url": "https://agentskills.io/client-implementation/adding-skills-support#frontmatter-extraction",
+     "quote": "Find the opening --- at the start of the file and the closing --- after it."
+    }
+   ],
+   "expected": {
+    "verdict": "unclear",
+    "why": "The specification does not say that frontmatter starts at the first byte. The client guide does, but it describes how to build a client and is not the format definition.",
+    "readings": [
+     {
+      "id": "first-byte",
+      "verdict": "invalid",
+      "reasons": [
+       "no-frontmatter"
+      ],
+      "why": "Frontmatter counts only when --- opens the file."
+     },
+     {
+      "id": "skip-blank",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": "Formats commit messages. Use when writing a commit."
+      },
+      "why": "Blank lines before the opening delimiter are skipped."
+     }
+    ]
+   },
+   "skill_md_base64": "Ci0tLQpuYW1lOiBkZW1vLXNraWxsCmRlc2NyaXB0aW9uOiBGb3JtYXRzIGNvbW1pdCBtZXNzYWdlcy4gVXNlIHdoZW4gd3JpdGluZyBhIGNvbW1pdC4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "delimiters/minimal",
+   "title": "Smallest useful skill",
+   "tests": "Baseline: two plain fields and a body.",
+   "level": "load",
+   "tags": [
+    "baseline"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#skill-md-format",
+     "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    },
+    {
+     "url": "https://agentskills.io/client-implementation/adding-skills-support#frontmatter-extraction",
+     "quote": "Everything after the closing ---, trimmed, is the skill\u2019s body content."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit."
+    },
+    "body": "# Demo\n\nFollow the steps."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "delimiters/no-frontmatter",
+   "title": "Markdown only",
+   "tests": "The file has a body but no frontmatter.",
+   "level": "load",
+   "tags": [],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#skill-md-format",
+     "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "no-frontmatter"
+    ]
+   },
+   "skill_md_base64": "IyBEZW1vCgpuYW1lOiBkZW1vLXNraWxsCg=="
+  },
+  {
+   "id": "delimiters/rule-in-body",
+   "title": "Thematic break in the body",
+   "tests": "A --- line in the body belongs to the body.",
+   "level": "load",
+   "tags": [
+    "body",
+    "dashes"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#body-content",
+     "quote": "There are no format restrictions."
+    },
+    {
+     "url": "https://agentskills.io/client-implementation/adding-skills-support#frontmatter-extraction",
+     "quote": "Everything after the closing ---, trimmed, is the skill\u2019s body content."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit."
+    },
+    "body": "First part.\n\n---\n\nSecond part."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgotLS0KRmlyc3QgcGFydC4KCi0tLQoKU2Vjb25kIHBhcnQuCg=="
+  },
+  {
+   "id": "delimiters/unclosed",
+   "title": "Closing delimiter is missing",
+   "tests": "Without a closing delimiter there is no point where the frontmatter ends and the Markdown content starts.",
+   "level": "load",
+   "tags": [],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#skill-md-format",
+     "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    },
+    {
+     "url": "https://agentskills.io/client-implementation/adding-skills-support#frontmatter-extraction",
+     "quote": "Find the opening --- at the start of the file and the closing --- after it."
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "unclosed-frontmatter",
+     "invalid-yaml"
+    ]
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0Lgo="
+  },
+  {
+   "id": "description/astral-length",
+   "title": "1024 emoji",
+   "tests": "Whether one emoji counts as one character or as two UTF-16 units.",
+   "level": "rules",
+   "tags": [
+    "description",
+    "length",
+    "non-ascii"
+   ],
+   "directory": "demo-skill",
+   "spec": "unclear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#description-field",
+     "quote": "Must be 1-1024 characters"
+    }
+   ],
+   "expected": {
+    "verdict": "unclear",
+    "why": "The specification does not define \"character\". The text is 1024 code points but 2048 UTF-16 code units, which is what the length property of a JavaScript string counts.",
+    "readings": [
+     {
+      "id": "code-points",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+      },
+      "why": "1024 code points are within the limit."
+     },
+     {
+      "id": "utf-16-units",
+      "verdict": "invalid",
+      "reasons": [
+       "too-long"
+      ],
+      "why": "2048 units are over the limit."
+     }
+    ]
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIAKLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "description/empty-value",
+   "title": "Key with no value",
+   "tests": "Null and the empty string both fail the rule of at least one character.",
+   "level": "rules",
+   "tags": [
+    "description",
+    "null"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#description-field",
+     "quote": "Must be 1-1024 characters"
+    },
+    {
+     "url": "https://agentskills.io/specification#frontmatter",
+     "quote": "Max 1024 characters. Non-empty."
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "empty-value",
+     "wrong-type",
+     "missing-field"
+    ]
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246Ci0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
+  },
+  {
+   "id": "description/max-length",
+   "title": "1024 ASCII characters",
+   "tests": "1024 is allowed.",
+   "level": "rules",
+   "tags": [
+    "description",
+    "length"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#description-field",
+     "quote": "Must be 1-1024 characters"
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEKLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "description/max-length-multibyte",
+   "title": "1024 characters of three bytes each",
+   "tests": "The limit counts characters, not bytes. The text is 1024 code points, 1024 UTF-16 units and 3072 bytes.",
+   "level": "rules",
+   "tags": [
+    "description",
+    "length",
+    "non-ascii"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#description-field",
+     "quote": "Must be 1-1024 characters"
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57"
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IOWtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+WtlwotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "description/missing",
+   "title": "No description field",
+   "tests": "description is required. The client guide tells even lenient loaders to skip such a skill.",
+   "level": "rules",
+   "tags": [
+    "description",
+    "required"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#description-field",
+     "quote": "The required description field:"
+    },
+    {
+     "url": "https://agentskills.io/client-implementation/adding-skills-support#lenient-validation",
+     "quote": "Description is missing or empty \u2192 skip the skill"
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "missing-field"
+    ]
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "description/too-long",
+   "title": "1025 ASCII characters",
+   "tests": "1025 is over the limit.",
+   "level": "rules",
+   "tags": [
+    "description",
+    "length"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#description-field",
+     "quote": "Must be 1-1024 characters"
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "too-long"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "note": "A loader may warn and still load the skill."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
+  },
+  {
+   "id": "description/whitespace-only",
+   "title": "Three quoted spaces",
+   "tests": "Whether spaces alone count as a description.",
+   "level": "rules",
+   "tags": [
+    "description",
+    "whitespace"
+   ],
+   "directory": "demo-skill",
+   "spec": "unclear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#description-field",
+     "quote": "Must be 1-1024 characters"
+    },
+    {
+     "url": "https://agentskills.io/specification#frontmatter",
+     "quote": "Max 1024 characters. Non-empty."
+    }
+   ],
+   "expected": {
+    "verdict": "unclear",
+    "why": "Three spaces are three characters, so the length rule is met. The specification does not say whether white space is trimmed before the non-empty check.",
+    "readings": [
+     {
+      "id": "trimmed",
+      "verdict": "invalid",
+      "reasons": [
+       "empty-value",
+       "missing-field"
+      ],
+      "why": "After trimming nothing is left."
+     },
+     {
+      "id": "literal",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": "   "
+      },
+      "why": "Three characters are within 1-1024."
+     }
+    ]
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ICIgICAiCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
+  },
+  {
+   "id": "encoding/bom",
+   "title": "UTF-8 byte order mark",
+   "tests": "Whether a byte order mark may precede the opening delimiter.",
+   "level": "load",
+   "tags": [
+    "bom",
+    "bytes"
+   ],
+   "directory": "demo-skill",
+   "spec": "unclear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#skill-md-format",
+     "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#52-character-encodings",
+     "quote": "Byte order marks may appear at the start of any document"
+    }
+   ],
+   "expected": {
+    "verdict": "unclear",
+    "why": "YAML allows a byte order mark at the start of a document. The Agent Skills specification does not say whether one may come before the frontmatter delimiter.",
+    "readings": [
+     {
+      "id": "strip-bom",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": "Formats commit messages. Use when writing a commit."
+      },
+      "why": "The mark is removed before the delimiter is looked for."
+     },
+     {
+      "id": "not-frontmatter",
+      "verdict": "invalid",
+      "reasons": [
+       "no-frontmatter"
+      ],
+      "why": "The first characters are not ---."
+     }
+    ]
+   },
+   "skill_md_base64": "77u/LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "encoding/crlf",
+   "title": "CRLF line endings",
+   "tests": "A file saved with CRLF gives the same fields as one with LF, with no carriage return left in a value.",
+   "level": "load",
+   "tags": [
+    "bytes",
+    "crlf"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#54-line-break-characters",
+     "quote": "Each such line break must be parsed into a single line feed character."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit."
+    }
+   },
+   "skill_md_base64": "LS0tDQpuYW1lOiBkZW1vLXNraWxsDQpkZXNjcmlwdGlvbjogRm9ybWF0cyBjb21taXQgbWVzc2FnZXMuIFVzZSB3aGVuIHdyaXRpbmcgYSBjb21taXQuDQotLS0NCiMgRGVtbw0KDQpGb2xsb3cgdGhlIHN0ZXBzLg0K"
+  },
+  {
+   "id": "encoding/crlf-block-scalar",
+   "title": "CRLF inside a literal scalar",
+   "tests": "Line breaks inside a scalar become single line feeds.",
+   "level": "load",
+   "tags": [
+    "block-scalar",
+    "bytes",
+    "crlf"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#54-line-break-characters",
+     "quote": "Each such line break must be parsed into a single line feed character."
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#812-literal-style",
+     "quote": "Inside literal scalars, all (indented) characters are considered to be content, including white space characters."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "First line.\nSecond line.\n"
+    }
+   },
+   "skill_md_base64": "LS0tDQpuYW1lOiBkZW1vLXNraWxsDQpkZXNjcmlwdGlvbjogfA0KICBGaXJzdCBsaW5lLg0KICBTZWNvbmQgbGluZS4NCi0tLQ0KIyBEZW1vDQoNCkZvbGxvdyB0aGUgc3RlcHMuDQo="
+  },
+  {
+   "id": "encoding/latin-1",
+   "title": "Byte that is not UTF-8",
+   "tests": "The description holds the single byte E9 (\u00e9 in Latin-1). With no byte order mark the stream is UTF-8, and this byte sequence is not.",
+   "level": "load",
+   "tags": [
+    "bytes"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#52-character-encodings",
+     "quote": "a YAML processor must support the UTF-8 and UTF-16 character encodings."
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#52-character-encodings",
+     "quote": "Otherwise, the stream must begin with an ASCII character."
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "invalid-encoding",
+     "invalid-yaml"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Reviews caf\ufffd menus."
+    },
+    "note": "A loader may decode with replacement characters. The text is damaged but the skill loads."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IFJldmlld3MgY2Fm6SBtZW51cy4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "encoding/many-scripts",
+   "title": "Text in many scripts and an emoji",
+   "tests": "Text outside ASCII passes through unchanged, including right-to-left scripts and combining marks.",
+   "level": "load",
+   "tags": [
+    "bytes",
+    "non-ascii"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#52-character-encodings",
+     "quote": "a YAML processor must support the UTF-8 and UTF-16 character encodings."
+    },
+    {
+     "url": "https://agentskills.io/specification#description-field",
+     "quote": "Must be 1-1024 characters"
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Summarizes text: Ti\u1ebfng Vi\u1ec7t, \u0420\u0443\u0441\u0441\u043a\u0438\u0439, \u0627\u0644\u0639\u0631\u0628\u064a\u0629, \u05e2\u05d1\u05e8\u05d9\u05ea, \u0939\u093f\u0928\u094d\u0926\u0940, \u0e44\u0e17\u0e22, \u4e2d\u6587, \u65e5\u672c\u8a9e, \ud55c\uad6d\uc5b4 \ud83d\udcc4."
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ICJTdW1tYXJpemVzIHRleHQ6IFRp4bq/bmcgVmnhu4d0LCDQoNGD0YHRgdC60LjQuSwg2KfZhNi52LHYqNmK2KksINei15HXqNeZ16osIOCkueCkv+CkqOCljeCkpuClgCwg4LmE4LiX4LiiLCDkuK3mlocsIOaXpeacrOiqniwg7ZWc6rWt7Ja0IPCfk4QuIgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "name/digits-quoted",
+   "title": "Quoted digits",
+   "tests": "Digits are allowed, and the quotes make the value a string.",
+   "level": "rules",
+   "tags": [
+    "name",
+    "quotes"
+   ],
+   "directory": "123",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#name-field",
+     "quote": "May only contain unicode lowercase alphanumeric characters (a-z, 0-9) and hyphens (-)"
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#731-double-quoted-style",
+     "quote": "The double-quoted style is specified by surrounding \u201c\"\u201d indicators."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "123",
+     "description": "Formats commit messages. Use when writing a commit."
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6ICIxMjMiCmRlc2NyaXB0aW9uOiBGb3JtYXRzIGNvbW1pdCBtZXNzYWdlcy4gVXNlIHdoZW4gd3JpdGluZyBhIGNvbW1pdC4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "name/directory-mismatch",
+   "title": "Name differs from the directory",
+   "tests": "The skill is stored in a directory called other-skill.",
+   "level": "rules",
+   "tags": [
+    "name"
+   ],
+   "directory": "other-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#name-field",
+     "quote": "Must match the parent directory name"
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "name-directory-mismatch"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit."
+    },
+    "note": "The client guide says to warn and load."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "name/double-hyphen",
+   "title": "Two hyphens in a row",
+   "tests": "Consecutive hyphens are not allowed.",
+   "level": "rules",
+   "tags": [
+    "name"
+   ],
+   "directory": "demo--skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#name-field",
+     "quote": "Must not contain consecutive hyphens (--)"
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "bad-name"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo--skill",
+     "description": "Formats commit messages. Use when writing a commit."
+    },
+    "note": "A loader may warn and still load the skill."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tLXNraWxsCmRlc2NyaXB0aW9uOiBGb3JtYXRzIGNvbW1pdCBtZXNzYWdlcy4gVXNlIHdoZW4gd3JpdGluZyBhIGNvbW1pdC4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "name/leading-hyphen",
+   "title": "Hyphen at the start",
+   "tests": "A name must not start with a hyphen.",
+   "level": "rules",
+   "tags": [
+    "name"
+   ],
+   "directory": "-demo",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#name-field",
+     "quote": "Must not start or end with a hyphen (-)"
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "bad-name"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "-demo",
+     "description": "Formats commit messages. Use when writing a commit."
+    },
+    "note": "A loader may warn and still load the skill."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IC1kZW1vCmRlc2NyaXB0aW9uOiBGb3JtYXRzIGNvbW1pdCBtZXNzYWdlcy4gVXNlIHdoZW4gd3JpdGluZyBhIGNvbW1pdC4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "name/list",
+   "title": "Name is a list",
+   "tests": "A sequence is not a string of characters in any YAML schema.",
+   "level": "rules",
+   "tags": [
+    "name",
+    "types"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#name-field",
+     "quote": "May only contain unicode lowercase alphanumeric characters (a-z, 0-9) and hyphens (-)"
+    },
+    {
+     "url": "https://agentskills.io/specification#name-field",
+     "quote": "Must be 1-64 characters"
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "wrong-type",
+     "bad-name"
+    ]
+   },
+   "skill_md_base64": "LS0tCm5hbWU6CiAgLSBkZW1vLXNraWxsCmRlc2NyaXB0aW9uOiBGb3JtYXRzIGNvbW1pdCBtZXNzYWdlcy4gVXNlIHdoZW4gd3JpdGluZyBhIGNvbW1pdC4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "name/max-length",
+   "title": "Name of 64 characters",
+   "tests": "64 is allowed.",
+   "level": "rules",
+   "tags": [
+    "length",
+    "name"
+   ],
+   "directory": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#name-field",
+     "quote": "Must be 1-64 characters"
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "description": "Formats commit messages. Use when writing a commit."
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "name/missing",
+   "title": "No name field",
+   "tests": "name is required.",
+   "level": "rules",
+   "tags": [
+    "name",
+    "required"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#name-field",
+     "quote": "The required name field:"
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "missing-field"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit."
+    },
+    "note": "A loader may use the directory name."
+   },
+   "skill_md_base64": "LS0tCmRlc2NyaXB0aW9uOiBGb3JtYXRzIGNvbW1pdCBtZXNzYWdlcy4gVXNlIHdoZW4gd3JpdGluZyBhIGNvbW1pdC4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "name/non-ascii-letter",
+   "title": "Lowercase letter outside a-z",
+   "tests": "Whether \u00e9 counts as a lowercase letter.",
+   "level": "rules",
+   "tags": [
+    "name",
+    "non-ascii"
+   ],
+   "directory": "caf\u00e9-menu",
+   "spec": "unclear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#name-field",
+     "quote": "May only contain unicode lowercase alphanumeric characters (a-z, 0-9) and hyphens (-)"
+    }
+   ],
+   "expected": {
+    "verdict": "unclear",
+    "why": "The rule says \"unicode lowercase alphanumeric characters\", then lists only a-z and 0-9 in brackets. The two halves disagree for \u00e9.",
+    "readings": [
+     {
+      "id": "unicode",
+      "verdict": "valid",
+      "fields": {
+       "name": "caf\u00e9-menu",
+       "description": "Formats commit messages. Use when writing a commit."
+      },
+      "why": "Any Unicode lowercase letter is allowed."
+     },
+     {
+      "id": "ascii",
+      "verdict": "invalid",
+      "reasons": [
+       "bad-name"
+      ],
+      "why": "Only a-z and 0-9 are allowed."
+     }
+    ]
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGNhZsOpLW1lbnUKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "name/quoted-trailing-space",
+   "title": "Space inside the quotes",
+   "tests": "Whether white space at the end of a quoted name makes it invalid.",
+   "level": "rules",
+   "tags": [
+    "name",
+    "quotes",
+    "whitespace"
+   ],
+   "directory": "demo-skill",
+   "spec": "unclear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#name-field",
+     "quote": "May only contain unicode lowercase alphanumeric characters (a-z, 0-9) and hyphens (-)"
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#731-double-quoted-style",
+     "quote": "The double-quoted style is specified by surrounding \u201c\"\u201d indicators."
+    }
+   ],
+   "expected": {
+    "verdict": "unclear",
+    "why": "The quotes make the space part of the value, and a space is not an allowed character. The specification does not say whether a loader trims the value before checking it.",
+    "readings": [
+     {
+      "id": "literal",
+      "verdict": "invalid",
+      "reasons": [
+       "bad-name",
+       "name-directory-mismatch"
+      ],
+      "why": "The value is checked as written."
+     },
+     {
+      "id": "trimmed",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": "Formats commit messages. Use when writing a commit."
+      },
+      "why": "White space around the value is removed first."
+     }
+    ]
+   },
+   "skill_md_base64": "LS0tCm5hbWU6ICJkZW1vLXNraWxsICIKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "name/too-long",
+   "title": "Name of 65 characters",
+   "tests": "65 is over the limit.",
+   "level": "rules",
+   "tags": [
+    "length",
+    "name"
+   ],
+   "directory": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#name-field",
+     "quote": "Must be 1-64 characters"
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "too-long"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "description": "Formats commit messages. Use when writing a commit."
+    },
+    "note": "The client guide says to warn and load."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhCmRlc2NyaXB0aW9uOiBGb3JtYXRzIGNvbW1pdCBtZXNzYWdlcy4gVXNlIHdoZW4gd3JpdGluZyBhIGNvbW1pdC4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "name/underscore",
+   "title": "Underscore",
+   "tests": "An underscore is not a letter, a digit or a hyphen.",
+   "level": "rules",
+   "tags": [
+    "name"
+   ],
+   "directory": "demo_skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#name-field",
+     "quote": "May only contain unicode lowercase alphanumeric characters (a-z, 0-9) and hyphens (-)"
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "bad-name"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo_skill",
+     "description": "Formats commit messages. Use when writing a commit."
+    },
+    "note": "A loader may warn and still load the skill."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW9fc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "name/uppercase",
+   "title": "Uppercase letters",
+   "tests": "Only lowercase is allowed.",
+   "level": "rules",
+   "tags": [
+    "name"
+   ],
+   "directory": "Demo-Skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#name-field",
+     "quote": "May only contain unicode lowercase alphanumeric characters (a-z, 0-9) and hyphens (-)"
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "bad-name"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "Demo-Skill",
+     "description": "Formats commit messages. Use when writing a commit."
+    },
+    "note": "A loader may warn and still load the skill."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IERlbW8tU2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "optional/allowed-tools-commas",
+   "title": "Tools separated by commas",
+   "tests": "Whether a comma-separated string is a valid value.",
+   "level": "rules",
+   "tags": [
+    "allowed-tools"
+   ],
+   "directory": "demo-skill",
+   "spec": "unclear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#allowed-tools-field",
+     "quote": "A space-separated string of tools that are pre-approved to run"
+    }
+   ],
+   "expected": {
+    "verdict": "unclear",
+    "why": "The value is a string and contains a space, but the names end in commas. The specification does not define what a tool name may contain.",
+    "readings": [
+     {
+      "id": "accept",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": "Formats commit messages. Use when writing a commit.",
+       "allowed-tools": "Read, Grep"
+      },
+      "why": "Any string is accepted as it is."
+     },
+     {
+      "id": "reject",
+      "verdict": "invalid",
+      "reasons": [
+       "wrong-type"
+      ],
+      "why": "The value is not a space-separated list of tools."
+     }
+    ]
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgphbGxvd2VkLXRvb2xzOiBSZWFkLCBHcmVwCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
+  },
+  {
+   "id": "optional/allowed-tools-list",
+   "title": "Tools as a YAML list",
+   "tests": "The field is a string.",
+   "level": "rules",
+   "tags": [
+    "allowed-tools",
+    "types"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#allowed-tools-field",
+     "quote": "A space-separated string of tools that are pre-approved to run"
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "wrong-type"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit.",
+     "allowed-tools": "Read Grep"
+    },
+    "note": "A loader may join the items with spaces."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgphbGxvd2VkLXRvb2xzOgogIC0gUmVhZAogIC0gR3JlcAotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "optional/allowed-tools-string",
+   "title": "Tools separated by spaces",
+   "tests": "The form shown in the specification.",
+   "level": "rules",
+   "tags": [
+    "allowed-tools"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#allowed-tools-field",
+     "quote": "A space-separated string of tools that are pre-approved to run"
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit.",
+     "allowed-tools": "Bash(git:*) Bash(jq:*) Read"
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgphbGxvd2VkLXRvb2xzOiBCYXNoKGdpdDoqKSBCYXNoKGpxOiopIFJlYWQKLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "optional/compatibility-empty",
+   "title": "Empty compatibility",
+   "tests": "The field is present and has no characters, so it is under the minimum of 1.",
+   "level": "rules",
+   "tags": [
+    "compatibility",
+    "length"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#compatibility-field",
+     "quote": "Must be 1-500 characters if provided"
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "empty-value"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit."
+    },
+    "note": "A loader may treat the field as absent."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0Lgpjb21wYXRpYmlsaXR5OiAiIgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "optional/compatibility-max-length",
+   "title": "Compatibility of 500 characters",
+   "tests": "500 is allowed.",
+   "level": "rules",
+   "tags": [
+    "compatibility",
+    "length"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#compatibility-field",
+     "quote": "Must be 1-500 characters if provided"
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit.",
+     "compatibility": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0Lgpjb21wYXRpYmlsaXR5OiBhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYQotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "optional/compatibility-too-long",
+   "title": "Compatibility of 501 characters",
+   "tests": "501 is over the limit.",
+   "level": "rules",
+   "tags": [
+    "compatibility",
+    "length"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#compatibility-field",
+     "quote": "Must be 1-500 characters if provided"
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "too-long"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit.",
+     "compatibility": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "note": "A loader may warn and still load the skill."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0Lgpjb21wYXRpYmlsaXR5OiBhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEKLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "optional/metadata-list",
+   "title": "Metadata is a list",
+   "tests": "metadata must be a map.",
+   "level": "rules",
+   "tags": [
+    "metadata",
+    "types"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#metadata-field",
+     "quote": "A map from string keys to string values"
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "wrong-type"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit."
+    },
+    "note": "A loader may drop the field."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgptZXRhZGF0YToKICAtIGFscGhhCiAgLSBiZXRhCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
+  },
+  {
+   "id": "optional/metadata-nested",
+   "title": "Mapping inside metadata",
+   "tests": "Metadata values must be strings.",
+   "level": "rules",
+   "tags": [
+    "metadata",
+    "types"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#metadata-field",
+     "quote": "A map from string keys to string values"
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "wrong-type"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit.",
+     "metadata": {
+      "tool": {
+       "level": "high"
+      }
+     }
+    },
+    "note": "A loader may keep the nested mapping."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgptZXRhZGF0YToKICB0b29sOgogICAgbGV2ZWw6IGhpZ2gKLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "optional/unknown-field",
+   "title": "Field the specification does not list",
+   "tests": "Whether an extra top-level field makes the file invalid.",
+   "level": "rules",
+   "tags": [
+    "unknown-fields"
+   ],
+   "directory": "demo-skill",
+   "spec": "unclear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#metadata-field",
+     "quote": "Clients can use this to store additional properties not defined by the Agent Skills spec"
+    }
+   ],
+   "expected": {
+    "verdict": "unclear",
+    "why": "The specification lists six fields and offers metadata for other properties. It does not say that other top-level fields are forbidden.",
+    "readings": [
+     {
+      "id": "ignore",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": "Formats commit messages. Use when writing a commit."
+      },
+      "why": "The field is ignored or passed through."
+     },
+     {
+      "id": "reject",
+      "verdict": "invalid",
+      "reasons": [
+       "unknown-field"
+      ],
+      "why": "Only listed fields are allowed."
+     }
+    ]
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0Lgp2ZXJzaW9uOiAiMiIKLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "scalars/asterisk-start",
+   "title": "Value that starts with an asterisk",
+   "tests": "\"*Important*\" is read as an alias to an anchor that does not exist.",
+   "level": "load",
+   "tags": [
+    "aliases",
+    "indicators"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#733-plain-style",
+     "quote": "Plain scalars must not begin with most indicators, as this would cause ambiguity with other YAML constructs."
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#71-alias-nodes",
+     "quote": "It is an error for an alias node to use an anchor that does not previously occur in the document."
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "invalid-yaml"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "*Important* formats commit messages."
+    },
+    "note": "A loader may quote the value and retry."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ICpJbXBvcnRhbnQqIGZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "scalars/backtick-start",
+   "title": "Value that starts with a backtick",
+   "tests": "The backtick is reserved and cannot start a plain value.",
+   "level": "load",
+   "tags": [
+    "indicators"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#53-indicator-characters",
+     "quote": "are reserved for future use."
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "invalid-yaml"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "`git` helper for commits."
+    },
+    "note": "A loader may quote the value and retry."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IGBnaXRgIGhlbHBlciBmb3IgY29tbWl0cy4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "scalars/bracket-start",
+   "title": "Value that starts with a bracket",
+   "tests": "\"[beta]\" opens a flow sequence, and the text after it is left over.",
+   "level": "load",
+   "tags": [
+    "indicators"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#733-plain-style",
+     "quote": "Plain scalars must not begin with most indicators, as this would cause ambiguity with other YAML constructs."
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "invalid-yaml"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "[beta] Formats commit messages."
+    },
+    "note": "A loader may quote the value and retry."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IFtiZXRhXSBGb3JtYXRzIGNvbW1pdCBtZXNzYWdlcy4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "scalars/colon-without-space",
+   "title": "Colon with no space after it",
+   "tests": "A colon inside a URL or a time is ordinary text.",
+   "level": "load",
+   "tags": [
+    "colon"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#733-plain-style",
+     "quote": "Plain scalars must never contain the \u201c: \u201d and \u201c #\u201d character combinations."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Reads https://example.com/feed at 09:30 daily."
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IFJlYWRzIGh0dHBzOi8vZXhhbXBsZS5jb20vZmVlZCBhdCAwOTozMCBkYWlseS4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "scalars/double-quoted-escapes",
+   "title": "Escapes in double quotes",
+   "tests": "Escape sequences are decoded.",
+   "level": "load",
+   "tags": [
+    "escapes",
+    "quotes"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#731-double-quoted-style",
+     "quote": "The double-quoted style is specified by surrounding \u201c\"\u201d indicators."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Prints \"ok\"\nand \u00e9."
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ICJQcmludHMgXCJva1wiXG5hbmQgXHUwMGU5LiIKLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "scalars/folded-block",
+   "title": "Folded block scalar",
+   "tests": "Single line breaks become spaces.",
+   "level": "load",
+   "tags": [
+    "block-scalar"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#65-line-folding",
+     "quote": "the line break is converted to a single space"
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#8112-block-chomping-indicator",
+     "quote": "the final line break character is preserved in the scalar\u2019s content."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Reviews code. Use when: a pull request is open.\n"
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ID4KICBSZXZpZXdzIGNvZGUuCiAgVXNlIHdoZW46IGEgcHVsbCByZXF1ZXN0IGlzIG9wZW4uCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
+  },
+  {
+   "id": "scalars/folded-strip-paragraphs",
+   "title": "Folded scalar with a blank line",
+   "tests": "A blank line becomes one line feed, and \"-\" removes the final line break.",
+   "level": "load",
+   "tags": [
+    "block-scalar"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#65-line-folding",
+     "quote": "If a line break is followed by an empty line, it is trimmed; the first line break is discarded and the rest are retained as content."
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#8112-block-chomping-indicator",
+     "quote": "the final line break and any trailing empty lines are excluded from the scalar\u2019s content."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Reviews code.\nUse when a pull request is open."
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ID4tCiAgUmV2aWV3cwogIGNvZGUuCgogIFVzZSB3aGVuIGEgcHVsbCByZXF1ZXN0IGlzIG9wZW4uCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
+  },
+  {
+   "id": "scalars/hash-starts-comment",
+   "title": "Space and hash in a plain value",
+   "tests": "Everything from \" #\" is a comment, so the description is cut short without an error.",
+   "level": "load",
+   "tags": [
+    "comments",
+    "silent-loss"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#733-plain-style",
+     "quote": "Plain scalars must never contain the \u201c: \u201d and \u201c #\u201d character combinations."
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#66-comments",
+     "quote": "Comments must be separated from other tokens by white space characters."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Fixes issue"
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZpeGVzIGlzc3VlICMxMiBhbmQgY2xvc2VzIGl0LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "scalars/hash-without-space",
+   "title": "Hash inside a word",
+   "tests": "A hash with no space before it is text.",
+   "level": "load",
+   "tags": [
+    "comments"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#733-plain-style",
+     "quote": "Plain scalars must never contain the \u201c: \u201d and \u201c #\u201d character combinations."
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#66-comments",
+     "quote": "Comments must be separated from other tokens by white space characters."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Reviews C# and F# code."
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IFJldmlld3MgQyMgYW5kIEYjIGNvZGUuCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
+  },
+  {
+   "id": "scalars/literal-block",
+   "title": "Literal block scalar",
+   "tests": "Line breaks are kept, and colons and hashes are text.",
+   "level": "load",
+   "tags": [
+    "block-scalar"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#812-literal-style",
+     "quote": "Inside literal scalars, all (indented) characters are considered to be content, including white space characters."
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#8112-block-chomping-indicator",
+     "quote": "the final line break character is preserved in the scalar\u2019s content."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Use when: reviewing code.\n# Not a comment.\n"
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IHwKICBVc2Ugd2hlbjogcmV2aWV3aW5nIGNvZGUuCiAgIyBOb3QgYSBjb21tZW50LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "scalars/multiline-plain",
+   "title": "Plain value over two lines",
+   "tests": "An indented next line continues the value.",
+   "level": "load",
+   "tags": [
+    "multiline"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#65-line-folding",
+     "quote": "the line break is converted to a single space"
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#733-plain-style",
+     "quote": "All leading and trailing white space characters are excluded from the content."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Reviews code when a pull request is open."
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IFJldmlld3MgY29kZQogIHdoZW4gYSBwdWxsIHJlcXVlc3QgaXMgb3Blbi4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "scalars/quoted-colon",
+   "title": "Colon inside double quotes",
+   "tests": "Quoting makes the colon safe.",
+   "level": "load",
+   "tags": [
+    "colon",
+    "quotes"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#731-double-quoted-style",
+     "quote": "The double-quoted style is specified by surrounding \u201c\"\u201d indicators."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Use this skill when: the user asks about PDFs"
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ICJVc2UgdGhpcyBza2lsbCB3aGVuOiB0aGUgdXNlciBhc2tzIGFib3V0IFBERnMiCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
+  },
+  {
+   "id": "scalars/single-quoted-apostrophe",
+   "title": "Doubled apostrophe in single quotes",
+   "tests": "In a single-quoted value '' stands for one apostrophe.",
+   "level": "load",
+   "tags": [
+    "quotes"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#732-single-quoted-style",
+     "quote": "within a single-quoted scalar, such characters need to be repeated."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Checks the user's draft: tone and length."
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ICdDaGVja3MgdGhlIHVzZXInJ3MgZHJhZnQ6IHRvbmUgYW5kIGxlbmd0aC4nCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
+  },
+  {
+   "id": "scalars/trailing-spaces",
+   "title": "Spaces after a plain value",
+   "tests": "White space at the end of a plain value is not content.",
+   "level": "load",
+   "tags": [
+    "whitespace"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#733-plain-style",
+     "quote": "All leading and trailing white space characters are excluded from the content."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit."
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwgICAKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LiAgCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
+  },
+  {
+   "id": "scalars/unescaped-apostrophe",
+   "title": "Apostrophe that ends a single-quoted value",
+   "tests": "The apostrophe closes the value and the rest of the line is left over.",
+   "level": "load",
+   "tags": [
+    "quotes"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#732-single-quoted-style",
+     "quote": "within a single-quoted scalar, such characters need to be repeated."
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "invalid-yaml"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Checks the user's draft."
+    },
+    "note": "A loader may take the text between the outer quotes."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ICdDaGVja3MgdGhlIHVzZXIncyBkcmFmdC4nCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
+  },
+  {
+   "id": "scalars/unescaped-double-quotes",
+   "title": "Double quotes inside double quotes",
+   "tests": "The second quote closes the value and the rest of the line is left over.",
+   "level": "load",
+   "tags": [
+    "quotes"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#731-double-quoted-style",
+     "quote": "The double-quoted style is specified by surrounding \u201c\"\u201d indicators."
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "invalid-yaml"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Runs when the user says \"ship it\" in chat."
+    },
+    "note": "A loader may take the text between the outer quotes."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ICJSdW5zIHdoZW4gdGhlIHVzZXIgc2F5cyAic2hpcCBpdCIgaW4gY2hhdC4iCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
+  },
+  {
+   "id": "scalars/unquoted-colon",
+   "title": "Unquoted colon and space",
+   "tests": "A plain value may not contain a colon followed by a space.",
+   "level": "load",
+   "tags": [
+    "colon"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#733-plain-style",
+     "quote": "Plain scalars must never contain the \u201c: \u201d and \u201c #\u201d character combinations."
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "invalid-yaml"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Use this skill when: the user asks about PDFs"
+    },
+    "note": "The client guide suggests a retry that quotes such values."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IFVzZSB0aGlzIHNraWxsIHdoZW46IHRoZSB1c2VyIGFza3MgYWJvdXQgUERGcwotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "structure/anchor-and-alias",
+   "title": "Anchor and alias",
+   "tests": "The alias stands for the anchored value.",
+   "level": "load",
+   "tags": [
+    "aliases",
+    "metadata"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#71-alias-nodes",
+     "quote": "The alias refers to the most recent preceding node having the same anchor."
+    },
+    {
+     "url": "https://agentskills.io/specification#metadata-field",
+     "quote": "A map from string keys to string values"
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages.",
+     "metadata": {
+      "summary": "Formats commit messages."
+     }
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ICZ0ZXh0IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLgptZXRhZGF0YToKICBzdW1tYXJ5OiAqdGV4dAotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "structure/comments",
+   "title": "Comment lines and a trailing comment",
+   "tests": "Comments are not part of any value.",
+   "level": "load",
+   "tags": [
+    "comments"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#66-comments",
+     "quote": "Comments must be separated from other tokens by white space characters."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit."
+    }
+   },
+   "skill_md_base64": "LS0tCiMgaWRlbnRpdHkKbmFtZTogZGVtby1za2lsbCAjIG1hdGNoZXMgdGhlIGZvbGRlcgoKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "structure/duplicate-key",
+   "title": "Same key twice",
+   "tests": "Mapping keys must be unique.",
+   "level": "load",
+   "tags": [
+    "duplicate-keys"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#321-representation-graph",
+     "quote": "their keys are unordered and must be unique."
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "invalid-yaml"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Second text."
+    },
+    "note": "Many YAML libraries keep the last value. Some keep the first."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZpcnN0IHRleHQuCmRlc2NyaXB0aW9uOiBTZWNvbmQgdGV4dC4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "structure/flow-mapping",
+   "title": "Flow style metadata",
+   "tests": "Braces are another way to write the same mapping.",
+   "level": "load",
+   "tags": [
+    "flow",
+    "metadata"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#742-flow-mappings",
+     "quote": "Flow mappings are denoted by surrounding \u201c{\u201d and \u201c}\u201d characters."
+    },
+    {
+     "url": "https://agentskills.io/specification#metadata-field",
+     "quote": "A map from string keys to string values"
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit.",
+     "metadata": {
+      "author": "example-org",
+      "version": "1.0"
+     }
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgptZXRhZGF0YToge2F1dGhvcjogZXhhbXBsZS1vcmcsIHZlcnNpb246ICIxLjAifQotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "structure/no-space-after-colon",
+   "title": "No space after the key colon",
+   "tests": "\"name:demo-skill\" is one piece of text, not a key and a value.",
+   "level": "load",
+   "tags": [
+    "colon"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#21-collections",
+     "quote": "Mappings use a colon and space (\u201c: \u201d) to mark each key/value pair."
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "invalid-yaml",
+     "not-a-mapping"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages."
+    },
+    "note": "A loader that splits lines on the first colon recovers both fields."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6ZGVtby1za2lsbApkZXNjcmlwdGlvbjpGb3JtYXRzIGNvbW1pdCBtZXNzYWdlcy4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "structure/str-tag",
+   "title": "Explicit string tag",
+   "tests": "The !!str tag makes the value a string in every YAML version.",
+   "level": "load",
+   "tags": [
+    "metadata",
+    "tags"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#691-node-tags",
+     "quote": "A tag is denoted by the \u201c!\u201d indicator."
+    },
+    {
+     "url": "https://agentskills.io/specification#metadata-field",
+     "quote": "A map from string keys to string values"
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit.",
+     "metadata": {
+      "version": "1.10"
+     }
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgptZXRhZGF0YToKICB2ZXJzaW9uOiAhIXN0ciAxLjEwCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
+  },
+  {
+   "id": "structure/tab-after-colon",
+   "title": "Tab between colon and value",
+   "tests": "White space between tokens may be a tab.",
+   "level": "load",
+   "tags": [
+    "tabs"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#62-separation-spaces",
+     "quote": "such white space may safely include tab characters."
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit."
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6CWRlbW8tc2tpbGwKZGVzY3JpcHRpb246CUZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "structure/tab-indentation",
+   "title": "Tab used as indentation",
+   "tests": "Tabs may not indent a nested mapping.",
+   "level": "load",
+   "tags": [
+    "metadata",
+    "tabs"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#61-indentation-spaces",
+     "quote": "tab characters must not be used in indentation"
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "invalid-yaml"
+    ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit.",
+     "metadata": {
+      "author": "example-org"
+     }
+    },
+    "note": "A loader may replace leading tabs with spaces and retry."
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgptZXRhZGF0YToKCWF1dGhvcjogZXhhbXBsZS1vcmcKLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "structure/top-level-list",
+   "title": "Frontmatter is a list",
+   "tests": "Fields need a mapping.",
+   "level": "load",
+   "tags": [
+    "shape"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://agentskills.io/specification#skill-md-format",
+     "quote": "The SKILL.md file must contain YAML frontmatter followed by Markdown content."
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#21-collections",
+     "quote": "Mappings use a colon and space (\u201c: \u201d) to mark each key/value pair."
+    }
+   ],
+   "expected": {
+    "verdict": "invalid",
+    "reasons": [
+     "not-a-mapping",
+     "invalid-yaml"
+    ]
+   },
+   "skill_md_base64": "LS0tCi0gbmFtZTogZGVtby1za2lsbAotIGRlc2NyaXB0aW9uOiBGb3JtYXRzIGNvbW1pdCBtZXNzYWdlcy4gVXNlIHdoZW4gd3JpdGluZyBhIGNvbW1pdC4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
+  },
+  {
+   "id": "types/description-yes",
+   "title": "Description that is the word yes",
+   "tests": "yes is a boolean in YAML 1.1 and a string in the YAML 1.2 core schema.",
+   "level": "load",
+   "tags": [
+    "types",
+    "yaml-1.1"
+   ],
+   "directory": "demo-skill",
+   "spec": "unclear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#1032-tag-resolution",
+     "quote": "the scalar is resolved to tag:yaml.org,2002:str (that is, considered to be a string)."
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#chapter-10-recommended-schemas",
+     "quote": "A YAML schema is a combination of a set of tags and a mechanism for resolving non-specific tags."
+    },
+    {
+     "url": "https://agentskills.io/specification#description-field",
+     "quote": "Must be 1-1024 characters"
+    }
+   ],
+   "expected": {
+    "verdict": "unclear",
+    "why": "The Agent Skills specification asks for YAML but names neither a YAML version nor a schema, so it does not say whether this plain scalar is a string.",
+    "readings": [
+     {
+      "id": "string",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": "yes"
+      },
+      "why": "The value is read as text."
+     },
+     {
+      "id": "native",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": true
+      },
+      "why": "The loader returns true, as YAML 1.1 does."
+     },
+     {
+      "id": "reject",
+      "verdict": "invalid",
+      "reasons": [
+       "wrong-type",
+       "bad-name"
+      ],
+      "why": "The value is not a string, so the file is invalid."
+     }
+    ]
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IHllcwotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "types/metadata-date",
+   "title": "Unquoted date",
+   "tests": "A plain date is a timestamp in YAML 1.1 and a string in the YAML 1.2 core schema.",
+   "level": "load",
+   "tags": [
+    "metadata",
+    "types",
+    "yaml-1.1"
+   ],
+   "directory": "demo-skill",
+   "spec": "unclear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#1032-tag-resolution",
+     "quote": "the scalar is resolved to tag:yaml.org,2002:str (that is, considered to be a string)."
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#chapter-10-recommended-schemas",
+     "quote": "A YAML schema is a combination of a set of tags and a mechanism for resolving non-specific tags."
+    },
+    {
+     "url": "https://agentskills.io/specification#metadata-field",
+     "quote": "A map from string keys to string values"
+    }
+   ],
+   "expected": {
+    "verdict": "unclear",
+    "why": "The Agent Skills specification asks for YAML but names neither a YAML version nor a schema, so it does not say whether this plain scalar is a string.",
+    "readings": [
+     {
+      "id": "string",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": "Formats commit messages. Use when writing a commit.",
+       "metadata": {
+        "released": "2026-01-02"
+       }
+      },
+      "why": "The value is read as text."
+     },
+     {
+      "id": "native",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": "Formats commit messages. Use when writing a commit.",
+       "metadata": {
+        "released": {
+         "$native": "date"
+        }
+       }
+      },
+      "why": "The loader returns a date object."
+     },
+     {
+      "id": "reject",
+      "verdict": "invalid",
+      "reasons": [
+       "wrong-type",
+       "bad-name"
+      ],
+      "why": "The value is not a string, so the file is invalid."
+     }
+    ]
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgptZXRhZGF0YToKICByZWxlYXNlZDogMjAyNi0wMS0wMgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "types/metadata-null",
+   "title": "Key with no value",
+   "tests": "An empty value is null in the YAML core schema and an empty string in the failsafe schema.",
+   "level": "load",
+   "tags": [
+    "metadata",
+    "null",
+    "types"
+   ],
+   "directory": "demo-skill",
+   "spec": "unclear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#1032-tag-resolution",
+     "quote": "the scalar is resolved to tag:yaml.org,2002:str (that is, considered to be a string)."
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#chapter-10-recommended-schemas",
+     "quote": "A YAML schema is a combination of a set of tags and a mechanism for resolving non-specific tags."
+    },
+    {
+     "url": "https://agentskills.io/specification#metadata-field",
+     "quote": "A map from string keys to string values"
+    }
+   ],
+   "expected": {
+    "verdict": "unclear",
+    "why": "The Agent Skills specification asks for YAML but names neither a YAML version nor a schema, so it does not say whether this plain scalar is a string.",
+    "readings": [
+     {
+      "id": "string",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": "Formats commit messages. Use when writing a commit.",
+       "metadata": {
+        "author": ""
+       }
+      },
+      "why": "The value is read as text."
+     },
+     {
+      "id": "native",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": "Formats commit messages. Use when writing a commit.",
+       "metadata": {
+        "author": null
+       }
+      },
+      "why": "The loader returns null."
+     },
+     {
+      "id": "reject",
+      "verdict": "invalid",
+      "reasons": [
+       "wrong-type",
+       "bad-name"
+      ],
+      "why": "The value is not a string, so the file is invalid."
+     }
+    ]
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgptZXRhZGF0YToKICBhdXRob3I6Ci0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
+  },
+  {
+   "id": "types/metadata-on",
+   "title": "Unquoted on",
+   "tests": "on is a boolean in YAML 1.1 and a string in the YAML 1.2 core schema.",
+   "level": "load",
+   "tags": [
+    "metadata",
+    "types",
+    "yaml-1.1"
+   ],
+   "directory": "demo-skill",
+   "spec": "unclear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#1032-tag-resolution",
+     "quote": "the scalar is resolved to tag:yaml.org,2002:str (that is, considered to be a string)."
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#chapter-10-recommended-schemas",
+     "quote": "A YAML schema is a combination of a set of tags and a mechanism for resolving non-specific tags."
+    },
+    {
+     "url": "https://agentskills.io/specification#metadata-field",
+     "quote": "A map from string keys to string values"
+    }
+   ],
+   "expected": {
+    "verdict": "unclear",
+    "why": "The Agent Skills specification asks for YAML but names neither a YAML version nor a schema, so it does not say whether this plain scalar is a string.",
+    "readings": [
+     {
+      "id": "string",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": "Formats commit messages. Use when writing a commit.",
+       "metadata": {
+        "sync": "on"
+       }
+      },
+      "why": "The value is read as text."
+     },
+     {
+      "id": "native",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": "Formats commit messages. Use when writing a commit.",
+       "metadata": {
+        "sync": true
+       }
+      },
+      "why": "The loader returns true, as YAML 1.1 does."
+     },
+     {
+      "id": "reject",
+      "verdict": "invalid",
+      "reasons": [
+       "wrong-type",
+       "bad-name"
+      ],
+      "why": "The value is not a string, so the file is invalid."
+     }
+    ]
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgptZXRhZGF0YToKICBzeW5jOiBvbgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "types/metadata-quoted-values",
+   "title": "Quoted version, boolean and date",
+   "tests": "Quoted values are strings in every YAML version.",
+   "level": "load",
+   "tags": [
+    "metadata",
+    "quotes",
+    "types"
+   ],
+   "directory": "demo-skill",
+   "spec": "clear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#731-double-quoted-style",
+     "quote": "The double-quoted style is specified by surrounding \u201c\"\u201d indicators."
+    },
+    {
+     "url": "https://agentskills.io/specification#metadata-field",
+     "quote": "A map from string keys to string values"
+    }
+   ],
+   "expected": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit.",
+     "metadata": {
+      "version": "1.10",
+      "sync": "on",
+      "released": "2026-01-02"
+     }
+    }
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgptZXRhZGF0YToKICB2ZXJzaW9uOiAiMS4xMCIKICBzeW5jOiAib24iCiAgcmVsZWFzZWQ6ICIyMDI2LTAxLTAyIgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "types/metadata-true",
+   "title": "Unquoted true",
+   "tests": "true is a boolean in YAML 1.1 and in the 1.2 core schema.",
+   "level": "load",
+   "tags": [
+    "metadata",
+    "types"
+   ],
+   "directory": "demo-skill",
+   "spec": "unclear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#1032-tag-resolution",
+     "quote": "the scalar is resolved to tag:yaml.org,2002:str (that is, considered to be a string)."
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#chapter-10-recommended-schemas",
+     "quote": "A YAML schema is a combination of a set of tags and a mechanism for resolving non-specific tags."
+    },
+    {
+     "url": "https://agentskills.io/specification#metadata-field",
+     "quote": "A map from string keys to string values"
+    }
+   ],
+   "expected": {
+    "verdict": "unclear",
+    "why": "The Agent Skills specification asks for YAML but names neither a YAML version nor a schema, so it does not say whether this plain scalar is a string.",
+    "readings": [
+     {
+      "id": "string",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": "Formats commit messages. Use when writing a commit.",
+       "metadata": {
+        "internal": "true"
+       }
+      },
+      "why": "The value is read as text."
+     },
+     {
+      "id": "native",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": "Formats commit messages. Use when writing a commit.",
+       "metadata": {
+        "internal": true
+       }
+      },
+      "why": "The loader returns the boolean true."
+     },
+     {
+      "id": "reject",
+      "verdict": "invalid",
+      "reasons": [
+       "wrong-type",
+       "bad-name"
+      ],
+      "why": "The value is not a string, so the file is invalid."
+     }
+    ]
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgptZXRhZGF0YToKICBpbnRlcm5hbDogdHJ1ZQotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
+  },
+  {
+   "id": "types/metadata-version-number",
+   "title": "Unquoted version number",
+   "tests": "A plain 1.10 is a float in YAML 1.1 and in the 1.2 core schema. As a float it equals 1.1, so the last digit is lost.",
+   "level": "load",
+   "tags": [
+    "metadata",
+    "silent-loss",
+    "types"
+   ],
+   "directory": "demo-skill",
+   "spec": "unclear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#1032-tag-resolution",
+     "quote": "the scalar is resolved to tag:yaml.org,2002:str (that is, considered to be a string)."
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#chapter-10-recommended-schemas",
+     "quote": "A YAML schema is a combination of a set of tags and a mechanism for resolving non-specific tags."
+    },
+    {
+     "url": "https://agentskills.io/specification#metadata-field",
+     "quote": "A map from string keys to string values"
+    }
+   ],
+   "expected": {
+    "verdict": "unclear",
+    "why": "The Agent Skills specification asks for YAML but names neither a YAML version nor a schema, so it does not say whether this plain scalar is a string.",
+    "readings": [
+     {
+      "id": "string",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": "Formats commit messages. Use when writing a commit.",
+       "metadata": {
+        "version": "1.10"
+       }
+      },
+      "why": "The value is read as text."
+     },
+     {
+      "id": "native",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": "Formats commit messages. Use when writing a commit.",
+       "metadata": {
+        "version": 1.1
+       }
+      },
+      "why": "The loader returns the number 1.1."
+     },
+     {
+      "id": "reject",
+      "verdict": "invalid",
+      "reasons": [
+       "wrong-type",
+       "bad-name"
+      ],
+      "why": "The value is not a string, so the file is invalid."
+     }
+    ]
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgptZXRhZGF0YToKICB2ZXJzaW9uOiAxLjEwCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
+  },
+  {
+   "id": "types/name-integer",
+   "title": "Name made of digits, unquoted",
+   "tests": "A plain 123 is an integer in the YAML core schema.",
+   "level": "load",
+   "tags": [
+    "types"
+   ],
+   "directory": "123",
+   "spec": "unclear",
+   "references": [
+    {
+     "url": "https://yaml.org/spec/1.2.2/#1032-tag-resolution",
+     "quote": "the scalar is resolved to tag:yaml.org,2002:str (that is, considered to be a string)."
+    },
+    {
+     "url": "https://yaml.org/spec/1.2.2/#chapter-10-recommended-schemas",
+     "quote": "A YAML schema is a combination of a set of tags and a mechanism for resolving non-specific tags."
+    },
+    {
+     "url": "https://agentskills.io/specification#name-field",
+     "quote": "May only contain unicode lowercase alphanumeric characters (a-z, 0-9) and hyphens (-)"
+    }
+   ],
+   "expected": {
+    "verdict": "unclear",
+    "why": "The Agent Skills specification asks for YAML but names neither a YAML version nor a schema, so it does not say whether this plain scalar is a string.",
+    "readings": [
+     {
+      "id": "string",
+      "verdict": "valid",
+      "fields": {
+       "name": "123",
+       "description": "Formats commit messages. Use when writing a commit."
+      },
+      "why": "The value is read as text."
+     },
+     {
+      "id": "native",
+      "verdict": "valid",
+      "fields": {
+       "name": 123,
+       "description": "Formats commit messages. Use when writing a commit."
+      },
+      "why": "The loader returns the number 123."
+     },
+     {
+      "id": "reject",
+      "verdict": "invalid",
+      "reasons": [
+       "wrong-type",
+       "bad-name"
+      ],
+      "why": "The value is not a string, so the file is invalid."
+     }
+    ]
+   },
+   "skill_md_base64": "LS0tCm5hbWU6IDEyMwpkZXNjcmlwdGlvbjogRm9ybWF0cyBjb21taXQgbWVzc2FnZXMuIFVzZSB3aGVuIHdyaXRpbmcgYSBjb21taXQuCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
+  }
+ ]
+}
