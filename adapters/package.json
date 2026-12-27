@@ -1,0 +1,13 @@
+{
+  "name": "skillmd-vectors-adapters",
+  "private": true,
+  "description": "Pinned libraries for the Node adapters",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "gray-matter": "4.0.3",
+    "js-yaml": "5.6.1",
+    "yaml": "2.9.1"
+  }
+}

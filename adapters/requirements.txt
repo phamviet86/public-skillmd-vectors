@@ -1,0 +1,5 @@
+# Pinned libraries for the Python adapters.
+PyYAML==6.0.5
+skills-ref==0.1.1
+strictyaml==1.7.3
+python-dateutil==2.9.0.post0
