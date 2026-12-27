@@ -1,0 +1,146 @@
+import json
+import pathlib
+import subprocess
+import sys
+import time
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import run_vectors  # noqa: E402
+
+FAKE = str(ROOT / "tests" / "fake_adapter.py")
+CASES = run_vectors.load_bundle(ROOT / "vectors.json")["cases"]
+
+
+def run(*mode, options=()):
+    done = subprocess.run(
+        [sys.executable, str(ROOT / "run_vectors.py"), "--json", *options, "--", sys.executable, FAKE, *mode],
+        capture_output=True,
+        timeout=120,
+    )
+    return done.returncode, json.loads(done.stdout) if done.stdout else None
+
+
+class WholeRuns(unittest.TestCase):
+    def test_perfect_adapter_agrees_everywhere(self):
+        status, report = run("perfect")
+        unclear = sum(c["spec"] == "unclear" for c in CASES)
+        self.assertEqual(status, 0)
+        self.assertEqual(report["summary"]["agree"], len(CASES) - unclear)
+        self.assertEqual(report["summary"]["unclear"], unclear)
+        for result in report["results"]:
+            self.assertNotEqual(result.get("reading"), "other", result["id"])
+            self.assertNotIn("reason_note", result)
+
+    def test_opposite_adapter_agrees_nowhere(self):
+        status, report = run("opposite")
+        self.assertEqual(status, 1)
+        self.assertEqual(report["summary"]["agree"], 0)
+
+    def test_wrong_field_fails_every_valid_case(self):
+        status, report = run("wrong-field")
+        valid = sum(c["expected"]["verdict"] == "valid" for c in CASES)
+        self.assertEqual(status, 1)
+        self.assertEqual(report["summary"]["disagree"], valid)
+
+    def test_lenient_results_pass_only_with_the_option(self):
+        recoverable = sum("lenient" in c for c in CASES)
+        status, report = run("lenient")
+        self.assertEqual((status, report["summary"]["disagree"]), (1, recoverable))
+        status, report = run("lenient", options=("--lenient",))
+        self.assertEqual((status, report["summary"]["disagree"], report["summary"]["lenient"]), (0, 0, recoverable))
+        # The option must not excuse an answer that is wrong in another way.
+        status, report = run("opposite", options=("--lenient", "--match", "unquoted-colon"))
+        self.assertEqual(status, 1)
+
+    def test_text_report(self):
+        done = subprocess.run(
+            [sys.executable, str(ROOT / "run_vectors.py"), "--match", "dashes", "--", sys.executable, FAKE, "wrong-field"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(done.returncode, 1)
+        self.assertIn("DISAGREE   delimiters/dashes-in-comment", done.stdout)
+        self.assertIn("0 of 4 clear cases agree; 4 disagree", done.stdout)
+
+
+class BadCommands(unittest.TestCase):
+    ONE = ("--match", "delimiters/minimal")
+
+    def outcome(self, *mode, options=()):
+        status, report = run(*mode, options=(*self.ONE, *options))
+        self.assertEqual(status, 1)
+        return report["results"][0]["outcome"]
+
+    def test_crash(self):
+        self.assertEqual(self.outcome("crash"), "crash")
+
+    @unittest.skipUnless(sys.platform != "win32", "POSIX signals")
+    def test_killed_by_signal(self):
+        self.assertEqual(self.outcome("signal"), "crash")
+
+    def test_crash_on_an_unclear_case_still_fails(self):
+        status, report = run("crash", options=("--match", "encoding/bom"))
+        self.assertEqual((status, report["results"][0]["outcome"]), (1, "crash"))
+
+    def test_hang(self):
+        for mode in ("hang", "hang-child"):
+            with self.subTest(mode):
+                started = time.monotonic()
+                self.assertEqual(self.outcome(mode, options=("--timeout", "0.7")), "timeout")
+                self.assertLess(time.monotonic() - started, 15)
+
+    def test_bad_output(self):
+        for text in (
+            "",
+            "not json",
+            "[]",
+            "{}",
+            '{"verdict": "maybe"}',
+            '{"verdict": "valid"}',
+            '{"verdict": "valid", "fields": []}',
+            '{"verdict": "valid", "fields": {}, "body": 1}',
+            '{"verdict": "invalid", "reason": 1}',
+            '{"verdict": "invalid"} trailing',
+            '{"verdict": "valid", "fields": {"name": NaN}}',
+            '{"verdict": "invalid", "message": "\xe9"}',
+            '{"verdict": ["valid"]}',
+        ):
+            with self.subTest(text):
+                self.assertEqual(self.outcome("raw", text), "bad-output")
+
+    def test_command_that_does_not_read_stdin(self):
+        self.assertEqual(self.outcome("no-read"), "disagree")
+
+    def test_usage_errors(self):
+        for args in ([], ["--"], ["--", "no-such-command-here"], ["--match", "zzz", "--", sys.executable], ["--timeout", "0", "--", sys.executable]):
+            with self.subTest(args):
+                done = subprocess.run([sys.executable, str(ROOT / "run_vectors.py"), *args], capture_output=True)
+                self.assertEqual(done.returncode, 2)
+
+
+class Comparison(unittest.TestCase):
+    def test_same(self):
+        yes = [("a\n", "a"), (1.0, 1), ({"a": [1, None]}, {"a": [1, None]}), (True, True), (None, None)]
+        no = [(True, 1), (1, "1"), (0, False), (None, ""), ({"a": 1}, {}), ([1], [1, 2]), ("a b", "a  b"), ({}, []), (None, False)]
+        for a, b in yes:
+            self.assertTrue(run_vectors.same(a, b), (a, b))
+        for a, b in no:
+            self.assertFalse(run_vectors.same(a, b), (a, b))
+            self.assertFalse(run_vectors.same(b, a), (b, a))
+
+    def test_extra_known_field_is_reported_and_unknown_field_is_not(self):
+        expected = {"verdict": "valid", "fields": {"name": "a", "description": "b"}}
+        fields = {"name": "a", "description": "b"}
+        self.assertEqual(run_vectors.differences(expected, {"verdict": "valid", "fields": {**fields, "version": 2}}), [])
+        self.assertEqual(len(run_vectors.differences(expected, {"verdict": "valid", "fields": {**fields, "license": "MIT"}})), 1)
+
+    def test_unlisted_reading_is_other(self):
+        case = next(c for c in CASES if c["id"] == "types/metadata-true")
+        result = run_vectors.judge(case, {"verdict": "valid", "fields": {}})
+        self.assertEqual((result["outcome"], result["reading"]), ("unclear", "other"))
+
+
+if __name__ == "__main__":
+    unittest.main()

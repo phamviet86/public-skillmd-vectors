@@ -1,0 +1,2 @@
+# Needed only by the schema test. Everything else uses the standard library.
+jsonschema==4.26.0
