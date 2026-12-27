@@ -24,6 +24,7 @@
     "fields": {
       "name": "demo-skill",
       "description": "Fixes issue"
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
   }
 }

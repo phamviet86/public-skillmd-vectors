@@ -30,6 +30,7 @@
         "author": "example-org"
       }
     },
-    "note": "A loader may replace leading tabs with spaces and retry."
+    "note": "A loader may replace leading tabs with spaces and retry.",
+    "body": "# Demo\n\nFollow the steps."
   }
 }

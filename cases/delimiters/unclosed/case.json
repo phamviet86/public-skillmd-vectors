@@ -1,11 +1,11 @@
 {
   "id": "delimiters/unclosed",
   "title": "Closing delimiter is missing",
-  "tests": "Without a closing delimiter there is no point where the frontmatter ends and the Markdown content starts.",
+  "tests": "Whether frontmatter without a closing delimiter is an error or runs to the end of the file.",
   "level": "load",
   "tags": [],
   "directory": "demo-skill",
-  "spec": "clear",
+  "spec": "unclear",
   "references": [
     {
       "url": "https://agentskills.io/specification#skill-md-format",
@@ -17,10 +17,28 @@
     }
   ],
   "expected": {
-    "verdict": "invalid",
-    "reasons": [
-      "unclosed-frontmatter",
-      "invalid-yaml"
+    "verdict": "unclear",
+    "why": "The specification asks for frontmatter followed by Markdown content, and shows a closing --- in its examples, but it does not define the closing delimiter or say what happens without one. The client guide says to find it, but does not define the format.",
+    "readings": [
+      {
+        "id": "reject",
+        "verdict": "invalid",
+        "reasons": [
+          "unclosed-frontmatter",
+          "no-frontmatter"
+        ],
+        "why": "Frontmatter needs a closing delimiter."
+      },
+      {
+        "id": "to-end-of-file",
+        "verdict": "valid",
+        "fields": {
+          "name": "demo-skill",
+          "description": "Formats commit messages. Use when writing a commit."
+        },
+        "body": "",
+        "why": "The whole file is frontmatter and the body is empty."
+      }
     ]
   }
 }

@@ -31,6 +31,7 @@
       "name": "demo-skill",
       "description": "*Important* formats commit messages."
     },
-    "note": "A loader may quote the value and retry."
+    "note": "A loader may quote the value and retry.",
+    "body": "# Demo\n\nFollow the steps."
   }
 }

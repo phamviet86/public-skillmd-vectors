@@ -27,6 +27,7 @@
       "name": "demo-skill",
       "description": "Formats commit messages. Use when writing a commit."
     },
-    "note": "A loader may drop the field."
+    "note": "A loader may drop the field.",
+    "body": "# Demo\n\nFollow the steps."
   }
 }

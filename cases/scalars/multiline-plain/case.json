@@ -23,6 +23,7 @@
     "fields": {
       "name": "demo-skill",
       "description": "Reviews code when a pull request is open."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
   }
 }

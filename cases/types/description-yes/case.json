@@ -34,7 +34,8 @@
           "name": "demo-skill",
           "description": "yes"
         },
-        "why": "The value is read as text."
+        "why": "The value is read as text.",
+        "body": "# Demo\n\nFollow the steps."
       },
       {
         "id": "native",
@@ -43,14 +44,14 @@
           "name": "demo-skill",
           "description": true
         },
-        "why": "The loader returns true, as YAML 1.1 does."
+        "why": "The loader returns true, as YAML 1.1 does.",
+        "body": "# Demo\n\nFollow the steps."
       },
       {
         "id": "reject",
         "verdict": "invalid",
         "reasons": [
-          "wrong-type",
-          "bad-name"
+          "wrong-type"
         ],
         "why": "The value is not a string, so the file is invalid."
       }

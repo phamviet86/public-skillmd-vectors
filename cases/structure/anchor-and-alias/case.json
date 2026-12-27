@@ -27,6 +27,7 @@
       "metadata": {
         "summary": "Formats commit messages."
       }
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
   }
 }

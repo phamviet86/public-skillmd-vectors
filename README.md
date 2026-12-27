@@ -36,11 +36,14 @@ DISAGREE   delimiters/dashes-in-comment
            expected valid, got invalid ("not enough values to unpack (expected 2, got 1)")
 DISAGREE   delimiters/dashes-in-plain-value
            description: expected "Read --- separated receipts.", got "Read"
+           body: expected "# Demo\n\nFollow the steps.", got " separated receipts.\n---\n# Demo\n\nFollow the steps.\n"
 DISAGREE   delimiters/dashes-in-quoted-value
            description: expected "Read --- separated receipts.", got "\"Read"
+           body: expected "# Demo\n\nFollow the steps.", got " separated receipts.\"\n---\n# Demo\n\nFollow the steps.\n"
 
-0 of 4 clear cases agree; 4 disagree, 0 crash, 0 timeout, 0 bad-output
-0 unclear cases recorded, not counted
+0 of 4 clear cases agree, 4 disagree
+0 of 0 unclear cases recorded, never counted for or against
+Adapter failures in all cases: 0 crash, 0 timeout, 0 bad-output
 ```
 
 Useful options:
@@ -51,10 +54,10 @@ Useful options:
 | `--level rules` | Run only the cases about field rules, such as name characters and length limits. |
 | `--match TEXT`, `--tag TAG` | Run only some cases. |
 | `--lenient` | Also accept the `lenient` result of a case. Use it when your loader repairs bad files on purpose. |
-| `--timeout SECONDS` | Time limit for each case. The default is 10. |
+| `--timeout SECONDS` | Time limit for each case. The default is 10 and the maximum is 86400. |
 | `--json` | Print the full report as JSON. |
 
-The exit status is 0 when every clear case agrees, 1 when a case disagrees or your command crashes, hangs or prints bad JSON, and 2 for a usage error.
+The exit status is 0 when every clear case agrees, 1 when a clear case disagrees or your command crashes, hangs or prints bad JSON on any case, and 2 for a usage error.
 
 If you prefer to write the test in your own language, read `vectors.json`. It holds every case, with the bytes of `SKILL.md` in `skill_md_base64`.
 
@@ -84,12 +87,15 @@ Your command prints one object to stdout and exits with status 0, also when the 
 ```
 
 - `fields` holds the parsed frontmatter under the names used in the file, such as `allowed-tools`.
-- `body`, `reason` and `message` are optional. A wrong `body` is a disagreement. A `reason` outside the expected list is only a note.
+- `body`, `reason` and `message` are optional strings. If you send a `body`, it is compared in every valid case and a wrong one is a disagreement. A `reason` outside the expected list is only a note.
+- The output must be strict JSON in UTF-8. An object that repeats a member name, `NaN`, `Infinity` and numbers too large for a double are bad output.
 - Return a value that JSON cannot hold as `{"$native": "date"}`, with the kind of value in place of `date`.
 
 How answers are compared:
 
-- White space at the start and end of strings is ignored, because the specification does not say whether to trim values.
+- Verdicts are about the value exactly as YAML gives it. Nothing is trimmed first, because the specification names no such step. So `name: "demo-skill "` is invalid.
+- Returned strings may be trimmed or not: white space at their start and end is ignored. A string of only white space is the exception and equals only itself.
+- In `body`, CRLF and LF line endings are the same.
 - Fields that the specification does not list are ignored.
 - A field that is `null` counts as absent at the top level. Inside `metadata`, `null` is a value.
 - Numbers, booleans and strings are different: `1` is not `"1"`.
@@ -109,7 +115,7 @@ cases/scalars/unquoted-colon/
 1. The [Agent Skills specification](https://agentskills.io/specification) decides first. The version used is commit [`83021e2`](https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/docs/specification.mdx) of its repository, read on 2026-12-27.
 2. It asks for "YAML frontmatter", so [YAML 1.2.2](https://yaml.org/spec/1.2.2/) decides what is well-formed YAML.
 3. When these do not settle the answer, the case is marked `"spec": "unclear"`. It lists the possible readings, and the runner reports which one your parser takes. These cases never pass or fail.
-4. The [client guide](https://agentskills.io/client-implementation/adding-skills-support) on the same site gives advice for building a client. It is quoted for context and for lenient behaviour. It does not decide a result that the specification leaves open.
+4. The [client guide](https://agentskills.io/client-implementation/adding-skills-support) on the same site gives advice for building a client. It is quoted for context and for lenient behaviour. It does not decide a result that the specification leaves open. For example, a file without a closing `---` is an unclear case.
 5. `lenient` records what a forgiving loader may recover from an invalid file. It is optional and does not change the expected result.
 
 No result is taken from what a library or product does.
@@ -122,7 +128,7 @@ Unquoted values such as `version: 1.10` or `sync: on` are unclear cases, because
 | --- | --- |
 | `invalid-encoding` | The bytes are not valid text. |
 | `no-frontmatter` | The file does not start with frontmatter. |
-| `unclosed-frontmatter` | The closing `---` is missing. |
+| `unclosed-frontmatter` | The closing `---` is missing. Used only in readings of unclear cases. |
 | `invalid-yaml` | The frontmatter is not well-formed YAML, or a key is repeated. |
 | `not-a-mapping` | The frontmatter is YAML but not a mapping. |
 | `missing-field` | `name` or `description` is absent. |

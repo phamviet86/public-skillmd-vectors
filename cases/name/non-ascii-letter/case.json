@@ -26,7 +26,8 @@
           "name": "café-menu",
           "description": "Formats commit messages. Use when writing a commit."
         },
-        "why": "Any Unicode lowercase letter is allowed."
+        "why": "Any Unicode lowercase letter is allowed.",
+        "body": "# Demo\n\nFollow the steps."
       },
       {
         "id": "ascii",

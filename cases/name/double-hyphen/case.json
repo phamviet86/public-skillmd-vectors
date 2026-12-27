@@ -26,6 +26,7 @@
       "name": "demo--skill",
       "description": "Formats commit messages. Use when writing a commit."
     },
-    "note": "A loader may warn and still load the skill."
+    "note": "A loader may warn and still load the skill.",
+    "body": "# Demo\n\nFollow the steps."
   }
 }

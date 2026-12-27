@@ -14,6 +14,7 @@ command crashes, hangs or prints bad JSON, 2 for a usage error.
 import argparse
 import concurrent.futures
 import json
+import math
 import os
 import pathlib
 import shutil
@@ -24,7 +25,9 @@ import sys
 PROTOCOL = 1
 HERE = pathlib.Path(__file__).resolve().parent
 FIELDS = ("name", "description", "license", "compatibility", "metadata", "allowed-tools")
-FAILURES = ("disagree", "crash", "timeout", "bad-output")
+ADAPTER_FAILURES = ("crash", "timeout", "bad-output")
+FAILURES = ("disagree", *ADAPTER_FAILURES)
+MAX_TIMEOUT = 86400
 
 
 class BadOutput(Exception):
@@ -35,10 +38,26 @@ def _no_constant(name):
     raise ValueError(f"{name} is not JSON")
 
 
+def _finite(text):
+    value = float(text)
+    if not math.isfinite(value):
+        raise ValueError(f"number out of range: {text}")
+    return value
+
+
+def _unique(pairs):
+    members = dict(pairs)
+    if len(members) != len(pairs):
+        raise ValueError("an object repeats a member name")
+    return members
+
+
 def parse_answer(stdout):
     """Turn the bytes a command printed into a checked answer."""
     try:
-        answer = json.loads(stdout.decode("utf-8"), parse_constant=_no_constant)
+        answer = json.loads(
+            stdout.decode("utf-8"), parse_constant=_no_constant, parse_float=_finite, object_pairs_hook=_unique
+        )
     except (ValueError, RecursionError) as error:
         raise BadOutput(f"stdout is not one JSON object: {error}") from None
     if not isinstance(answer, dict):
@@ -48,18 +67,18 @@ def parse_answer(stdout):
         raise BadOutput('"verdict" must be "valid" or "invalid"')
     if verdict == "valid" and not isinstance(answer.get("fields"), dict):
         raise BadOutput('a valid answer needs a "fields" object')
-    if not isinstance(answer.get("body", ""), str):
-        raise BadOutput('"body" must be a string')
-    if not isinstance(answer.get("reason", ""), str):
-        raise BadOutput('"reason" must be a string')
+    for member in ("body", "reason", "message"):
+        if not isinstance(answer.get(member, ""), str):
+            raise BadOutput(f'"{member}" must be a string')
     return answer
 
 
 def same(expected, actual):
-    """Compare two JSON values. Outer white space of strings is ignored, and a
-    boolean never equals a number."""
+    """Compare two JSON values. Outer white space of strings is ignored, except
+    that a string of only white space equals only itself. A boolean never
+    equals a number."""
     if isinstance(expected, str) and isinstance(actual, str):
-        return expected.strip() == actual.strip()
+        return expected == actual or expected.strip() == actual.strip() != ""
     if isinstance(expected, bool) or isinstance(actual, bool):
         return expected is actual
     if isinstance(expected, dict) and isinstance(actual, dict):
@@ -69,6 +88,11 @@ def same(expected, actual):
     if isinstance(expected, (int, float)) and isinstance(actual, (int, float)):
         return expected == actual
     return type(expected) is type(actual) and expected == actual
+
+
+def same_body(expected, actual):
+    """Compare two bodies without outer white space, with CRLF read as LF."""
+    return expected.replace("\r\n", "\n").strip() == actual.replace("\r\n", "\n").strip()
 
 
 def _show(value):
@@ -88,7 +112,7 @@ def differences(expected, answer):
         want, got = expected["fields"].get(field), answer["fields"].get(field)
         if not same(want, got):
             found.append(f"{field}: expected {_show(want)}, got {_show(got)}")
-    if "body" in expected and "body" in answer and not same(expected["body"], answer["body"]):
+    if "body" in answer and not same_body(expected["body"], answer["body"]):
         found.append(f"body: expected {_show(expected['body'])}, got {_show(answer['body'])}")
     return found
 
@@ -99,7 +123,7 @@ def judge(case, answer, lenient=False):
     With lenient, an answer equal to the optional "lenient" result of the case
     gets the outcome "lenient" instead of "disagree"."""
     expected = case["expected"]
-    result = {"id": case["id"], "level": case["level"], "answer": answer}
+    result = {"id": case["id"], "level": case["level"], "spec": case["spec"], "answer": answer}
     if case["spec"] == "unclear":
         match = next((r["id"] for r in expected["readings"] if not differences(r, answer)), None)
         return {**result, "outcome": "unclear", "reading": match or "other"}
@@ -135,7 +159,7 @@ def run_case(command, case, timeout, lenient=False):
         "directory": case["directory"],
         "skill_md_base64": case["skill_md_base64"],
     }
-    base = {"id": case["id"], "level": case["level"]}
+    base = {"id": case["id"], "level": case["level"], "spec": case["spec"]}
     try:
         process = subprocess.Popen(
             command,
@@ -171,10 +195,16 @@ def run_all(command, cases, timeout=10.0, jobs=4, lenient=False):
 
 
 def summarize(results):
-    counts = dict.fromkeys(("agree", "lenient", "disagree", "unclear", "crash", "timeout", "bad-output"), 0)
+    """Count outcomes, with clear and unclear cases apart."""
+    summary = {
+        "clear": dict.fromkeys(("total", "agree", "lenient", "disagree", *ADAPTER_FAILURES), 0),
+        "unclear": dict.fromkeys(("total", "recorded", *ADAPTER_FAILURES), 0),
+    }
     for result in results:
-        counts[result["outcome"]] += 1
-    return counts
+        counts = summary[result["spec"]]
+        counts["total"] += 1
+        counts["recorded" if result["outcome"] == "unclear" else result["outcome"]] += 1
+    return summary
 
 
 def load_bundle(path):
@@ -192,14 +222,18 @@ def select(cases, level=None, pattern=None, tag=None):
     ]
 
 
-def _positive(kind):
-    def convert(text):
-        value = kind(text)
-        if not value > 0:
-            raise argparse.ArgumentTypeError("must be more than 0")
-        return value
+def _seconds(text):
+    value = float(text)
+    if not 0 < value <= MAX_TIMEOUT:
+        raise argparse.ArgumentTypeError(f"must be more than 0 and at most {MAX_TIMEOUT}")
+    return value
 
-    return convert
+
+def _count(text):
+    value = int(text)
+    if value < 1:
+        raise argparse.ArgumentTypeError("must be at least 1")
+    return value
 
 
 def main(argv=None):
@@ -217,8 +251,8 @@ def main(argv=None):
     parser.add_argument("--match", metavar="TEXT", help="run only the cases whose id contains TEXT")
     parser.add_argument("--tag", help="run only the cases with this tag")
     parser.add_argument("--lenient", action="store_true", help="accept the lenient result of a case where it has one")
-    parser.add_argument("--timeout", type=_positive(float), default=10.0, help="seconds per case (default: 10)")
-    parser.add_argument("--jobs", type=_positive(int), default=4, help="cases to run at once (default: 4)")
+    parser.add_argument("--timeout", type=_seconds, default=10.0, help="seconds per case (default: 10)")
+    parser.add_argument("--jobs", type=_count, default=4, help="cases to run at once (default: 4)")
     parser.add_argument("--json", action="store_true", help="print the full report as JSON")
     args = parser.parse_args(argv)
     if not command:
@@ -234,11 +268,11 @@ def main(argv=None):
         parser.error("no case matches these options")
 
     results = run_all(command, cases, args.timeout, args.jobs, args.lenient)
-    counts = summarize(results)
-    failed = any(counts[outcome] for outcome in FAILURES)
+    summary = summarize(results)
+    failed = any(result["outcome"] in FAILURES for result in results)
     if args.json:
-        report = {"protocol": PROTOCOL, "command": command, "summary": counts, "results": results}
-        print(json.dumps(report, indent=2))
+        report = {"protocol": PROTOCOL, "command": command, "summary": summary, "results": results}
+        print(json.dumps(report, indent=2, allow_nan=False))
     else:
         if hasattr(sys.stdout, "reconfigure"):
             sys.stdout.reconfigure(errors="backslashreplace")
@@ -253,9 +287,12 @@ def main(argv=None):
                 print(f"{'unclear':<11}{r['id']}: reading {r['reading']}")
             elif "reason_note" in r:
                 print(f"{'note':<11}{r['id']}: {r['reason_note']}")
-        decided = len(results) - counts["unclear"]
-        print(f"\n{counts['agree']} of {decided} clear cases agree; " + (f"{counts['lenient']} lenient, " if args.lenient else "") + ", ".join(f"{counts[o]} {o}" for o in FAILURES))
-        print(f"{counts['unclear']} unclear cases recorded, not counted")
+        clear, unclear = summary["clear"], summary["unclear"]
+        lenient = f", {clear['lenient']} lenient" if args.lenient else ""
+        print(f"\n{clear['agree']} of {clear['total']} clear cases agree, {clear['disagree']} disagree{lenient}")
+        print(f"{unclear['recorded']} of {unclear['total']} unclear cases recorded, never counted for or against")
+        kinds = ", ".join(f"{clear[k] + unclear[k]} {k}" for k in ADAPTER_FAILURES)
+        print(f"Adapter failures in all cases: {kinds}")
     return 1 if failed else 0
 
 

@@ -33,7 +33,8 @@
           "name": "123",
           "description": "Formats commit messages. Use when writing a commit."
         },
-        "why": "The value is read as text."
+        "why": "The value is read as text.",
+        "body": "# Demo\n\nFollow the steps."
       },
       {
         "id": "native",
@@ -42,7 +43,8 @@
           "name": 123,
           "description": "Formats commit messages. Use when writing a commit."
         },
-        "why": "The loader returns the number 123."
+        "why": "The loader returns the number 123.",
+        "body": "# Demo\n\nFollow the steps."
       },
       {
         "id": "reject",

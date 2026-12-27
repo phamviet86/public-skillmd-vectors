@@ -19,6 +19,7 @@
     "fields": {
       "name": "demo-skill",
       "description": "Reads https://example.com/feed at 09:30 daily."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
   }
 }

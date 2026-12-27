@@ -81,7 +81,8 @@
        "name": "demo-skill",
        "description": "Formats commit messages. Use when writing a commit."
       },
-      "why": "Trailing white space on the delimiter line is ignored."
+      "why": "Trailing white space on the delimiter line is ignored.",
+      "body": "# Demo\n\nFollow the steps."
      },
      {
       "id": "does-not-close",
@@ -122,7 +123,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "Splits files on\n---\nlines.\n"
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IHwKICBTcGxpdHMgZmlsZXMgb24KICAtLS0KICBsaW5lcy4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
   },
@@ -152,7 +154,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "Formats commit messages. Use when writing a commit."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCiMgLS0tIGZpZWxkcyAtLS0KbmFtZTogZGVtby1za2lsbApkZXNjcmlwdGlvbjogRm9ybWF0cyBjb21taXQgbWVzc2FnZXMuIFVzZSB3aGVuIHdyaXRpbmcgYSBjb21taXQuCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
   },
@@ -181,7 +184,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "Read --- separated receipts."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IFJlYWQgLS0tIHNlcGFyYXRlZCByZWNlaXB0cy4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
   },
@@ -211,7 +215,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "Read --- separated receipts."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ICJSZWFkIC0tLSBzZXBhcmF0ZWQgcmVjZWlwdHMuIgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
   },
@@ -263,9 +268,7 @@
     "verdict": "invalid",
     "reasons": [
      "missing-field",
-     "not-a-mapping",
-     "no-frontmatter",
-     "invalid-yaml"
+     "not-a-mapping"
     ]
    },
    "skill_md_base64": "LS0tCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
@@ -309,7 +312,8 @@
        "name": "demo-skill",
        "description": "Formats commit messages. Use when writing a commit."
       },
-      "why": "Blank lines before the opening delimiter are skipped."
+      "why": "Blank lines before the opening delimiter are skipped.",
+      "body": "# Demo\n\nFollow the steps."
      }
     ]
    },
@@ -401,11 +405,11 @@
   {
    "id": "delimiters/unclosed",
    "title": "Closing delimiter is missing",
-   "tests": "Without a closing delimiter there is no point where the frontmatter ends and the Markdown content starts.",
+   "tests": "Whether frontmatter without a closing delimiter is an error or runs to the end of the file.",
    "level": "load",
    "tags": [],
    "directory": "demo-skill",
-   "spec": "clear",
+   "spec": "unclear",
    "references": [
     {
      "url": "https://agentskills.io/specification#skill-md-format",
@@ -417,10 +421,28 @@
     }
    ],
    "expected": {
-    "verdict": "invalid",
-    "reasons": [
-     "unclosed-frontmatter",
-     "invalid-yaml"
+    "verdict": "unclear",
+    "why": "The specification asks for frontmatter followed by Markdown content, and shows a closing --- in its examples, but it does not define the closing delimiter or say what happens without one. The client guide says to find it, but does not define the format.",
+    "readings": [
+     {
+      "id": "reject",
+      "verdict": "invalid",
+      "reasons": [
+       "unclosed-frontmatter",
+       "no-frontmatter"
+      ],
+      "why": "Frontmatter needs a closing delimiter."
+     },
+     {
+      "id": "to-end-of-file",
+      "verdict": "valid",
+      "fields": {
+       "name": "demo-skill",
+       "description": "Formats commit messages. Use when writing a commit."
+      },
+      "body": "",
+      "why": "The whole file is frontmatter and the body is empty."
+     }
     ]
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0Lgo="
@@ -454,7 +476,8 @@
        "name": "demo-skill",
        "description": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
       },
-      "why": "1024 code points are within the limit."
+      "why": "1024 code points are within the limit.",
+      "body": "# Demo\n\nFollow the steps."
      },
      {
       "id": "utf-16-units",
@@ -521,7 +544,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEKLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
   },
@@ -548,7 +572,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57"
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IOWtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+Wtl+WtlwotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
   },
@@ -610,7 +635,8 @@
      "name": "demo-skill",
      "description": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     },
-    "note": "A loader may warn and still load the skill."
+    "note": "A loader may warn and still load the skill.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
   },
@@ -637,16 +663,16 @@
    ],
    "expected": {
     "verdict": "unclear",
-    "why": "Three spaces are three characters, so the length rule is met. The specification does not say whether white space is trimmed before the non-empty check.",
+    "why": "Three spaces are three characters, so the length rule is met. The specification also says \"Non-empty\", and does not say whether text that is only white space counts as empty.",
     "readings": [
      {
-      "id": "trimmed",
+      "id": "blank-is-empty",
       "verdict": "invalid",
       "reasons": [
        "empty-value",
        "missing-field"
       ],
-      "why": "After trimming nothing is left."
+      "why": "White space alone is no description."
      },
      {
       "id": "literal",
@@ -655,7 +681,8 @@
        "name": "demo-skill",
        "description": "   "
       },
-      "why": "Three characters are within 1-1024."
+      "why": "Three characters are within 1-1024.",
+      "body": "# Demo\n\nFollow the steps."
      }
     ]
    },
@@ -693,7 +720,8 @@
        "name": "demo-skill",
        "description": "Formats commit messages. Use when writing a commit."
       },
-      "why": "The mark is removed before the delimiter is looked for."
+      "why": "The mark is removed before the delimiter is looked for.",
+      "body": "# Demo\n\nFollow the steps."
      },
      {
       "id": "not-frontmatter",
@@ -729,7 +757,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "Formats commit messages. Use when writing a commit."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tDQpuYW1lOiBkZW1vLXNraWxsDQpkZXNjcmlwdGlvbjogRm9ybWF0cyBjb21taXQgbWVzc2FnZXMuIFVzZSB3aGVuIHdyaXRpbmcgYSBjb21taXQuDQotLS0NCiMgRGVtbw0KDQpGb2xsb3cgdGhlIHN0ZXBzLg0K"
   },
@@ -760,7 +789,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "First line.\nSecond line.\n"
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tDQpuYW1lOiBkZW1vLXNraWxsDQpkZXNjcmlwdGlvbjogfA0KICBGaXJzdCBsaW5lLg0KICBTZWNvbmQgbGluZS4NCi0tLQ0KIyBEZW1vDQoNCkZvbGxvdyB0aGUgc3RlcHMuDQo="
   },
@@ -797,7 +827,8 @@
      "name": "demo-skill",
      "description": "Reviews caf\ufffd menus."
     },
-    "note": "A loader may decode with replacement characters. The text is damaged but the skill loads."
+    "note": "A loader may decode with replacement characters. The text is damaged but the skill loads.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IFJldmlld3MgY2Fm6SBtZW51cy4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
   },
@@ -827,7 +858,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "Summarizes text: Ti\u1ebfng Vi\u1ec7t, \u0420\u0443\u0441\u0441\u043a\u0438\u0439, \u0627\u0644\u0639\u0631\u0628\u064a\u0629, \u05e2\u05d1\u05e8\u05d9\u05ea, \u0939\u093f\u0928\u094d\u0926\u0940, \u0e44\u0e17\u0e22, \u4e2d\u6587, \u65e5\u672c\u8a9e, \ud55c\uad6d\uc5b4 \ud83d\udcc4."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ICJTdW1tYXJpemVzIHRleHQ6IFRp4bq/bmcgVmnhu4d0LCDQoNGD0YHRgdC60LjQuSwg2KfZhNi52LHYqNmK2KksINei15HXqNeZ16osIOCkueCkv+CkqOCljeCkpuClgCwg4LmE4LiX4LiiLCDkuK3mlocsIOaXpeacrOiqniwg7ZWc6rWt7Ja0IPCfk4QuIgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
   },
@@ -857,7 +889,8 @@
     "fields": {
      "name": "123",
      "description": "Formats commit messages. Use when writing a commit."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6ICIxMjMiCmRlc2NyaXB0aW9uOiBGb3JtYXRzIGNvbW1pdCBtZXNzYWdlcy4gVXNlIHdoZW4gd3JpdGluZyBhIGNvbW1pdC4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
   },
@@ -889,7 +922,8 @@
      "name": "demo-skill",
      "description": "Formats commit messages. Use when writing a commit."
     },
-    "note": "The client guide says to warn and load."
+    "note": "The client guide says to warn and load.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
   },
@@ -921,7 +955,8 @@
      "name": "demo--skill",
      "description": "Formats commit messages. Use when writing a commit."
     },
-    "note": "A loader may warn and still load the skill."
+    "note": "A loader may warn and still load the skill.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tLXNraWxsCmRlc2NyaXB0aW9uOiBGb3JtYXRzIGNvbW1pdCBtZXNzYWdlcy4gVXNlIHdoZW4gd3JpdGluZyBhIGNvbW1pdC4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
   },
@@ -953,7 +988,8 @@
      "name": "-demo",
      "description": "Formats commit messages. Use when writing a commit."
     },
-    "note": "A loader may warn and still load the skill."
+    "note": "A loader may warn and still load the skill.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IC1kZW1vCmRlc2NyaXB0aW9uOiBGb3JtYXRzIGNvbW1pdCBtZXNzYWdlcy4gVXNlIHdoZW4gd3JpdGluZyBhIGNvbW1pdC4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
   },
@@ -1009,7 +1045,8 @@
     "fields": {
      "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
      "description": "Formats commit messages. Use when writing a commit."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
   },
@@ -1042,7 +1079,8 @@
      "name": "demo-skill",
      "description": "Formats commit messages. Use when writing a commit."
     },
-    "note": "A loader may use the directory name."
+    "note": "A loader may use the directory name.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCmRlc2NyaXB0aW9uOiBGb3JtYXRzIGNvbW1pdCBtZXNzYWdlcy4gVXNlIHdoZW4gd3JpdGluZyBhIGNvbW1pdC4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
   },
@@ -1074,7 +1112,8 @@
        "name": "caf\u00e9-menu",
        "description": "Formats commit messages. Use when writing a commit."
       },
-      "why": "Any Unicode lowercase letter is allowed."
+      "why": "Any Unicode lowercase letter is allowed.",
+      "body": "# Demo\n\nFollow the steps."
      },
      {
       "id": "ascii",
@@ -1091,7 +1130,7 @@
   {
    "id": "name/quoted-trailing-space",
    "title": "Space inside the quotes",
-   "tests": "Whether white space at the end of a quoted name makes it invalid.",
+   "tests": "The quotes make the space part of the value. A space is not an allowed character, and the value differs from the directory name.",
    "level": "rules",
    "tags": [
     "name",
@@ -1099,11 +1138,15 @@
     "whitespace"
    ],
    "directory": "demo-skill",
-   "spec": "unclear",
+   "spec": "clear",
    "references": [
     {
      "url": "https://agentskills.io/specification#name-field",
      "quote": "May only contain unicode lowercase alphanumeric characters (a-z, 0-9) and hyphens (-)"
+    },
+    {
+     "url": "https://agentskills.io/specification#name-field",
+     "quote": "Must match the parent directory name"
     },
     {
      "url": "https://yaml.org/spec/1.2.2/#731-double-quoted-style",
@@ -1111,28 +1154,20 @@
     }
    ],
    "expected": {
-    "verdict": "unclear",
-    "why": "The quotes make the space part of the value, and a space is not an allowed character. The specification does not say whether a loader trims the value before checking it.",
-    "readings": [
-     {
-      "id": "literal",
-      "verdict": "invalid",
-      "reasons": [
-       "bad-name",
-       "name-directory-mismatch"
-      ],
-      "why": "The value is checked as written."
-     },
-     {
-      "id": "trimmed",
-      "verdict": "valid",
-      "fields": {
-       "name": "demo-skill",
-       "description": "Formats commit messages. Use when writing a commit."
-      },
-      "why": "White space around the value is removed first."
-     }
+    "verdict": "invalid",
+    "reasons": [
+     "bad-name",
+     "name-directory-mismatch"
     ]
+   },
+   "lenient": {
+    "verdict": "valid",
+    "fields": {
+     "name": "demo-skill",
+     "description": "Formats commit messages. Use when writing a commit."
+    },
+    "note": "A loader may trim the value.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6ICJkZW1vLXNraWxsICIKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
   },
@@ -1165,7 +1200,8 @@
      "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
      "description": "Formats commit messages. Use when writing a commit."
     },
-    "note": "The client guide says to warn and load."
+    "note": "The client guide says to warn and load.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhCmRlc2NyaXB0aW9uOiBGb3JtYXRzIGNvbW1pdCBtZXNzYWdlcy4gVXNlIHdoZW4gd3JpdGluZyBhIGNvbW1pdC4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
   },
@@ -1197,7 +1233,8 @@
      "name": "demo_skill",
      "description": "Formats commit messages. Use when writing a commit."
     },
-    "note": "A loader may warn and still load the skill."
+    "note": "A loader may warn and still load the skill.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW9fc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
   },
@@ -1229,7 +1266,8 @@
      "name": "Demo-Skill",
      "description": "Formats commit messages. Use when writing a commit."
     },
-    "note": "A loader may warn and still load the skill."
+    "note": "A loader may warn and still load the skill.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IERlbW8tU2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
   },
@@ -1261,7 +1299,8 @@
        "description": "Formats commit messages. Use when writing a commit.",
        "allowed-tools": "Read, Grep"
       },
-      "why": "Any string is accepted as it is."
+      "why": "Any string is accepted as it is.",
+      "body": "# Demo\n\nFollow the steps."
      },
      {
       "id": "reject",
@@ -1305,7 +1344,8 @@
      "description": "Formats commit messages. Use when writing a commit.",
      "allowed-tools": "Read Grep"
     },
-    "note": "A loader may join the items with spaces."
+    "note": "A loader may join the items with spaces.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgphbGxvd2VkLXRvb2xzOgogIC0gUmVhZAogIC0gR3JlcAotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
   },
@@ -1331,7 +1371,8 @@
      "name": "demo-skill",
      "description": "Formats commit messages. Use when writing a commit.",
      "allowed-tools": "Bash(git:*) Bash(jq:*) Read"
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgphbGxvd2VkLXRvb2xzOiBCYXNoKGdpdDoqKSBCYXNoKGpxOiopIFJlYWQKLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
   },
@@ -1364,7 +1405,8 @@
      "name": "demo-skill",
      "description": "Formats commit messages. Use when writing a commit."
     },
-    "note": "A loader may treat the field as absent."
+    "note": "A loader may treat the field as absent.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0Lgpjb21wYXRpYmlsaXR5OiAiIgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
   },
@@ -1391,7 +1433,8 @@
      "name": "demo-skill",
      "description": "Formats commit messages. Use when writing a commit.",
      "compatibility": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0Lgpjb21wYXRpYmlsaXR5OiBhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYQotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
   },
@@ -1425,7 +1468,8 @@
      "description": "Formats commit messages. Use when writing a commit.",
      "compatibility": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     },
-    "note": "A loader may warn and still load the skill."
+    "note": "A loader may warn and still load the skill.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0Lgpjb21wYXRpYmlsaXR5OiBhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEKLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
   },
@@ -1458,7 +1502,8 @@
      "name": "demo-skill",
      "description": "Formats commit messages. Use when writing a commit."
     },
-    "note": "A loader may drop the field."
+    "note": "A loader may drop the field.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgptZXRhZGF0YToKICAtIGFscGhhCiAgLSBiZXRhCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
   },
@@ -1496,7 +1541,8 @@
       }
      }
     },
-    "note": "A loader may keep the nested mapping."
+    "note": "A loader may keep the nested mapping.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgptZXRhZGF0YToKICB0b29sOgogICAgbGV2ZWw6IGhpZ2gKLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
   },
@@ -1527,7 +1573,8 @@
        "name": "demo-skill",
        "description": "Formats commit messages. Use when writing a commit."
       },
-      "why": "The field is ignored or passed through."
+      "why": "The field is ignored or passed through.",
+      "body": "# Demo\n\nFollow the steps."
      },
      {
       "id": "reject",
@@ -1574,7 +1621,8 @@
      "name": "demo-skill",
      "description": "*Important* formats commit messages."
     },
-    "note": "A loader may quote the value and retry."
+    "note": "A loader may quote the value and retry.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ICpJbXBvcnRhbnQqIGZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
   },
@@ -1606,7 +1654,8 @@
      "name": "demo-skill",
      "description": "`git` helper for commits."
     },
-    "note": "A loader may quote the value and retry."
+    "note": "A loader may quote the value and retry.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IGBnaXRgIGhlbHBlciBmb3IgY29tbWl0cy4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
   },
@@ -1638,7 +1687,8 @@
      "name": "demo-skill",
      "description": "[beta] Formats commit messages."
     },
-    "note": "A loader may quote the value and retry."
+    "note": "A loader may quote the value and retry.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IFtiZXRhXSBGb3JtYXRzIGNvbW1pdCBtZXNzYWdlcy4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
   },
@@ -1663,7 +1713,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "Reads https://example.com/feed at 09:30 daily."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IFJlYWRzIGh0dHBzOi8vZXhhbXBsZS5jb20vZmVlZCBhdCAwOTozMCBkYWlseS4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
   },
@@ -1689,7 +1740,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "Prints \"ok\"\nand \u00e9."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ICJQcmludHMgXCJva1wiXG5hbmQgXHUwMGU5LiIKLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
   },
@@ -1718,7 +1770,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "Reviews code. Use when: a pull request is open.\n"
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ID4KICBSZXZpZXdzIGNvZGUuCiAgVXNlIHdoZW46IGEgcHVsbCByZXF1ZXN0IGlzIG9wZW4uCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
   },
@@ -1747,7 +1800,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "Reviews code.\nUse when a pull request is open."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ID4tCiAgUmV2aWV3cwogIGNvZGUuCgogIFVzZSB3aGVuIGEgcHVsbCByZXF1ZXN0IGlzIG9wZW4uCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
   },
@@ -1777,7 +1831,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "Fixes issue"
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZpeGVzIGlzc3VlICMxMiBhbmQgY2xvc2VzIGl0LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
   },
@@ -1806,7 +1861,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "Reviews C# and F# code."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IFJldmlld3MgQyMgYW5kIEYjIGNvZGUuCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
   },
@@ -1835,7 +1891,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "Use when: reviewing code.\n# Not a comment.\n"
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IHwKICBVc2Ugd2hlbjogcmV2aWV3aW5nIGNvZGUuCiAgIyBOb3QgYSBjb21tZW50LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
   },
@@ -1864,7 +1921,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "Reviews code when a pull request is open."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IFJldmlld3MgY29kZQogIHdoZW4gYSBwdWxsIHJlcXVlc3QgaXMgb3Blbi4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
   },
@@ -1890,7 +1948,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "Use this skill when: the user asks about PDFs"
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ICJVc2UgdGhpcyBza2lsbCB3aGVuOiB0aGUgdXNlciBhc2tzIGFib3V0IFBERnMiCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
   },
@@ -1915,7 +1974,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "Checks the user's draft: tone and length."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ICdDaGVja3MgdGhlIHVzZXInJ3MgZHJhZnQ6IHRvbmUgYW5kIGxlbmd0aC4nCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
   },
@@ -1940,7 +2000,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "Formats commit messages. Use when writing a commit."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwgICAKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LiAgCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
   },
@@ -1972,7 +2033,8 @@
      "name": "demo-skill",
      "description": "Checks the user's draft."
     },
-    "note": "A loader may take the text between the outer quotes."
+    "note": "A loader may take the text between the outer quotes.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ICdDaGVja3MgdGhlIHVzZXIncyBkcmFmdC4nCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
   },
@@ -2004,7 +2066,8 @@
      "name": "demo-skill",
      "description": "Runs when the user says \"ship it\" in chat."
     },
-    "note": "A loader may take the text between the outer quotes."
+    "note": "A loader may take the text between the outer quotes.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ICJSdW5zIHdoZW4gdGhlIHVzZXIgc2F5cyAic2hpcCBpdCIgaW4gY2hhdC4iCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
   },
@@ -2036,7 +2099,8 @@
      "name": "demo-skill",
      "description": "Use this skill when: the user asks about PDFs"
     },
-    "note": "The client guide suggests a retry that quotes such values."
+    "note": "The client guide suggests a retry that quotes such values.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IFVzZSB0aGlzIHNraWxsIHdoZW46IHRoZSB1c2VyIGFza3MgYWJvdXQgUERGcwotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
   },
@@ -2069,7 +2133,8 @@
      "metadata": {
       "summary": "Formats commit messages."
      }
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246ICZ0ZXh0IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLgptZXRhZGF0YToKICBzdW1tYXJ5OiAqdGV4dAotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
   },
@@ -2094,7 +2159,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "Formats commit messages. Use when writing a commit."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCiMgaWRlbnRpdHkKbmFtZTogZGVtby1za2lsbCAjIG1hdGNoZXMgdGhlIGZvbGRlcgoKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
   },
@@ -2126,7 +2192,8 @@
      "name": "demo-skill",
      "description": "Second text."
     },
-    "note": "Many YAML libraries keep the last value. Some keep the first."
+    "note": "Many YAML libraries keep the last value. Some keep the first.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZpcnN0IHRleHQuCmRlc2NyaXB0aW9uOiBTZWNvbmQgdGV4dC4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
   },
@@ -2160,14 +2227,15 @@
       "author": "example-org",
       "version": "1.0"
      }
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgptZXRhZGF0YToge2F1dGhvcjogZXhhbXBsZS1vcmcsIHZlcnNpb246ICIxLjAifQotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
   },
   {
    "id": "structure/no-space-after-colon",
    "title": "No space after the key colon",
-   "tests": "\"name:demo-skill\" is one piece of text, not a key and a value.",
+   "tests": "\"name:demo-skill\" is one piece of text, not a key and a value. The two lines form a single plain value.",
    "level": "load",
    "tags": [
     "colon"
@@ -2183,7 +2251,6 @@
    "expected": {
     "verdict": "invalid",
     "reasons": [
-     "invalid-yaml",
      "not-a-mapping"
     ]
    },
@@ -2193,7 +2260,8 @@
      "name": "demo-skill",
      "description": "Formats commit messages."
     },
-    "note": "A loader that splits lines on the first colon recovers both fields."
+    "note": "A loader that splits lines on the first colon recovers both fields.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6ZGVtby1za2lsbApkZXNjcmlwdGlvbjpGb3JtYXRzIGNvbW1pdCBtZXNzYWdlcy4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
   },
@@ -2226,7 +2294,8 @@
      "metadata": {
       "version": "1.10"
      }
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgptZXRhZGF0YToKICB2ZXJzaW9uOiAhIXN0ciAxLjEwCi0tLQojIERlbW8KCkZvbGxvdyB0aGUgc3RlcHMuCg=="
   },
@@ -2251,7 +2320,8 @@
     "fields": {
      "name": "demo-skill",
      "description": "Formats commit messages. Use when writing a commit."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6CWRlbW8tc2tpbGwKZGVzY3JpcHRpb246CUZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
   },
@@ -2287,7 +2357,8 @@
       "author": "example-org"
      }
     },
-    "note": "A loader may replace leading tabs with spaces and retry."
+    "note": "A loader may replace leading tabs with spaces and retry.",
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgptZXRhZGF0YToKCWF1dGhvcjogZXhhbXBsZS1vcmcKLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
   },
@@ -2314,8 +2385,7 @@
    "expected": {
     "verdict": "invalid",
     "reasons": [
-     "not-a-mapping",
-     "invalid-yaml"
+     "not-a-mapping"
     ]
    },
    "skill_md_base64": "LS0tCi0gbmFtZTogZGVtby1za2lsbAotIGRlc2NyaXB0aW9uOiBGb3JtYXRzIGNvbW1pdCBtZXNzYWdlcy4gVXNlIHdoZW4gd3JpdGluZyBhIGNvbW1pdC4KLS0tCiMgRGVtbwoKRm9sbG93IHRoZSBzdGVwcy4K"
@@ -2356,7 +2426,8 @@
        "name": "demo-skill",
        "description": "yes"
       },
-      "why": "The value is read as text."
+      "why": "The value is read as text.",
+      "body": "# Demo\n\nFollow the steps."
      },
      {
       "id": "native",
@@ -2365,14 +2436,14 @@
        "name": "demo-skill",
        "description": true
       },
-      "why": "The loader returns true, as YAML 1.1 does."
+      "why": "The loader returns true, as YAML 1.1 does.",
+      "body": "# Demo\n\nFollow the steps."
      },
      {
       "id": "reject",
       "verdict": "invalid",
       "reasons": [
-       "wrong-type",
-       "bad-name"
+       "wrong-type"
       ],
       "why": "The value is not a string, so the file is invalid."
      }
@@ -2420,7 +2491,8 @@
         "released": "2026-01-02"
        }
       },
-      "why": "The value is read as text."
+      "why": "The value is read as text.",
+      "body": "# Demo\n\nFollow the steps."
      },
      {
       "id": "native",
@@ -2434,14 +2506,14 @@
         }
        }
       },
-      "why": "The loader returns a date object."
+      "why": "The loader returns a date object.",
+      "body": "# Demo\n\nFollow the steps."
      },
      {
       "id": "reject",
       "verdict": "invalid",
       "reasons": [
-       "wrong-type",
-       "bad-name"
+       "wrong-type"
       ],
       "why": "The value is not a string, so the file is invalid."
      }
@@ -2489,7 +2561,8 @@
         "author": ""
        }
       },
-      "why": "The value is read as text."
+      "why": "The value is read as text.",
+      "body": "# Demo\n\nFollow the steps."
      },
      {
       "id": "native",
@@ -2501,14 +2574,14 @@
         "author": null
        }
       },
-      "why": "The loader returns null."
+      "why": "The loader returns null.",
+      "body": "# Demo\n\nFollow the steps."
      },
      {
       "id": "reject",
       "verdict": "invalid",
       "reasons": [
-       "wrong-type",
-       "bad-name"
+       "wrong-type"
       ],
       "why": "The value is not a string, so the file is invalid."
      }
@@ -2556,7 +2629,8 @@
         "sync": "on"
        }
       },
-      "why": "The value is read as text."
+      "why": "The value is read as text.",
+      "body": "# Demo\n\nFollow the steps."
      },
      {
       "id": "native",
@@ -2568,14 +2642,14 @@
         "sync": true
        }
       },
-      "why": "The loader returns true, as YAML 1.1 does."
+      "why": "The loader returns true, as YAML 1.1 does.",
+      "body": "# Demo\n\nFollow the steps."
      },
      {
       "id": "reject",
       "verdict": "invalid",
       "reasons": [
-       "wrong-type",
-       "bad-name"
+       "wrong-type"
       ],
       "why": "The value is not a string, so the file is invalid."
      }
@@ -2615,7 +2689,8 @@
       "sync": "on",
       "released": "2026-01-02"
      }
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
    },
    "skill_md_base64": "LS0tCm5hbWU6IGRlbW8tc2tpbGwKZGVzY3JpcHRpb246IEZvcm1hdHMgY29tbWl0IG1lc3NhZ2VzLiBVc2Ugd2hlbiB3cml0aW5nIGEgY29tbWl0LgptZXRhZGF0YToKICB2ZXJzaW9uOiAiMS4xMCIKICBzeW5jOiAib24iCiAgcmVsZWFzZWQ6ICIyMDI2LTAxLTAyIgotLS0KIyBEZW1vCgpGb2xsb3cgdGhlIHN0ZXBzLgo="
   },
@@ -2658,7 +2733,8 @@
         "internal": "true"
        }
       },
-      "why": "The value is read as text."
+      "why": "The value is read as text.",
+      "body": "# Demo\n\nFollow the steps."
      },
      {
       "id": "native",
@@ -2670,14 +2746,14 @@
         "internal": true
        }
       },
-      "why": "The loader returns the boolean true."
+      "why": "The loader returns the boolean true.",
+      "body": "# Demo\n\nFollow the steps."
      },
      {
       "id": "reject",
       "verdict": "invalid",
       "reasons": [
-       "wrong-type",
-       "bad-name"
+       "wrong-type"
       ],
       "why": "The value is not a string, so the file is invalid."
      }
@@ -2725,7 +2801,8 @@
         "version": "1.10"
        }
       },
-      "why": "The value is read as text."
+      "why": "The value is read as text.",
+      "body": "# Demo\n\nFollow the steps."
      },
      {
       "id": "native",
@@ -2737,14 +2814,14 @@
         "version": 1.1
        }
       },
-      "why": "The loader returns the number 1.1."
+      "why": "The loader returns the number 1.1.",
+      "body": "# Demo\n\nFollow the steps."
      },
      {
       "id": "reject",
       "verdict": "invalid",
       "reasons": [
-       "wrong-type",
-       "bad-name"
+       "wrong-type"
       ],
       "why": "The value is not a string, so the file is invalid."
      }
@@ -2787,7 +2864,8 @@
        "name": "123",
        "description": "Formats commit messages. Use when writing a commit."
       },
-      "why": "The value is read as text."
+      "why": "The value is read as text.",
+      "body": "# Demo\n\nFollow the steps."
      },
      {
       "id": "native",
@@ -2796,7 +2874,8 @@
        "name": 123,
        "description": "Formats commit messages. Use when writing a commit."
       },
-      "why": "The loader returns the number 123."
+      "why": "The loader returns the number 123.",
+      "body": "# Demo\n\nFollow the steps."
      },
      {
       "id": "reject",

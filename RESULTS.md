@@ -12,17 +12,18 @@ How to read this page:
 - PyYAML, js-yaml and yaml share one delimiter pattern that is ours. gray-matter finds the delimiters itself.
 - The Node loaders decode bytes the way `readFile(path, 'utf8')` does, which replaces bytes that are not UTF-8.
   Their result for `encoding/latin-1` is about that step, not about the YAML library.
+- "Failed to answer" counts crashes, timeouts and bad output.
 - Unclear cases are never counted for or against a loader.
 
 ## Summary
 
-| Loader | Version | Cases | Clear cases that agree | Disagree | Crash | Unclear |
-| --- | --- | --- | --- | --- | --- | --- |
-| skills-ref | 0.1.1 (strictyaml 1.7.3) | all | 51 of 64 | 12 | 1 | 16 |
-| PyYAML | 6.0.5 | load | 39 of 41 | 2 | 0 | 10 |
-| js-yaml | 5.6.1 | load | 40 of 41 | 1 | 0 | 10 |
-| yaml (npm) | 2.9.1 | load | 40 of 41 | 1 | 0 | 10 |
-| gray-matter | 4.0.3 (js-yaml 3.15.3) | load | 38 of 41 | 3 | 0 | 10 |
+| Loader | Version | Cases | Clear cases that agree | Disagree | Failed to answer | Unclear cases recorded | Failed to answer (unclear) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| skills-ref | 0.1.1 (strictyaml 1.7.3) | all | 50 of 64 | 13 | 1 | 16 | 0 |
+| PyYAML | 6.0.5 | load | 38 of 40 | 2 | 0 | 11 | 0 |
+| js-yaml | 5.6.1 | load | 39 of 40 | 1 | 0 | 11 | 0 |
+| yaml (npm) | 2.9.1 | load | 39 of 40 | 1 | 0 | 11 | 0 |
+| gray-matter | 4.0.3 (js-yaml 3.15.3) | load | 38 of 40 | 2 | 0 | 11 | 0 |
 
 ## Clear cases with a disagreement
 
@@ -32,8 +33,8 @@ How to read this page:
 | [delimiters/dashes-in-comment](cases/delimiters/dashes-in-comment/case.json) | valid | disagree | agree | agree | agree | agree |
 | [delimiters/dashes-in-plain-value](cases/delimiters/dashes-in-plain-value/case.json) | valid | disagree | agree | agree | agree | agree |
 | [delimiters/dashes-in-quoted-value](cases/delimiters/dashes-in-quoted-value/case.json) | valid | disagree | agree | agree | agree | agree |
-| [delimiters/unclosed](cases/delimiters/unclosed/case.json) | invalid | agree | agree | agree | agree | disagree |
 | [encoding/latin-1](cases/encoding/latin-1/case.json) | invalid | crash | agree | disagree | disagree | disagree |
+| [name/quoted-trailing-space](cases/name/quoted-trailing-space/case.json) | invalid | disagree | not run | not run | not run | not run |
 | [optional/allowed-tools-list](cases/optional/allowed-tools-list/case.json) | invalid | disagree | not run | not run | not run | not run |
 | [optional/compatibility-empty](cases/optional/compatibility-empty/case.json) | invalid | disagree | not run | not run | not run | not run |
 | [optional/metadata-list](cases/optional/metadata-list/case.json) | invalid | disagree | not run | not run | not run | not run |
@@ -49,15 +50,15 @@ All loaders that ran them agree on the other 48 clear cases.
 
 ### What differed
 
-- `delimiters/dashes-in-block-scalar`, skills-ref: description: expected "Splits files on\n---\nlines.\n", got "Splits files on"
+- `delimiters/dashes-in-block-scalar`, skills-ref: description: expected "Splits files on\n---\nlines.\n", got "Splits files on"; body: expected "# Demo\n\nFollow the steps.", got "lines.\n---\n# Demo\n\nFollow the steps."
 - `delimiters/dashes-in-comment`, skills-ref: expected valid, got invalid ("not-a-mapping")
-- `delimiters/dashes-in-plain-value`, skills-ref: description: expected "Read --- separated receipts.", got "Read"
+- `delimiters/dashes-in-plain-value`, skills-ref: description: expected "Read --- separated receipts.", got "Read"; body: expected "# Demo\n\nFollow the steps.", got "separated receipts.\n---\n# Demo\n\nFollow the steps."
 - `delimiters/dashes-in-quoted-value`, skills-ref: expected valid, got invalid ("invalid-yaml")
-- `delimiters/unclosed`, gray-matter: expected invalid, got valid
 - `encoding/latin-1`, skills-ref: exit status 1; UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9 in position 45: invalid continuation byte
 - `encoding/latin-1`, js-yaml: expected invalid, got valid; this is the lenient result of the case
 - `encoding/latin-1`, yaml (npm): expected invalid, got valid; this is the lenient result of the case
 - `encoding/latin-1`, gray-matter: expected invalid, got valid; this is the lenient result of the case
+- `name/quoted-trailing-space`, skills-ref: expected invalid, got valid; this is the lenient result of the case
 - `optional/allowed-tools-list`, skills-ref: expected invalid, got valid
 - `optional/compatibility-empty`, skills-ref: expected invalid, got valid
 - `optional/metadata-list`, skills-ref: expected invalid, got valid
@@ -78,11 +79,11 @@ Each case file explains its readings. `other` means that no listed reading match
 | --- | --- | --- | --- | --- | --- |
 | [delimiters/closing-trailing-space](cases/delimiters/closing-trailing-space/case.json) | closes | closes | closes | closes | closes |
 | [delimiters/leading-blank-line](cases/delimiters/leading-blank-line/case.json) | first-byte | first-byte | first-byte | first-byte | first-byte |
+| [delimiters/unclosed](cases/delimiters/unclosed/case.json) | reject | reject | reject | reject | to-end-of-file |
 | [description/astral-length](cases/description/astral-length/case.json) | code-points | not run | not run | not run | not run |
-| [description/whitespace-only](cases/description/whitespace-only/case.json) | trimmed | not run | not run | not run | not run |
+| [description/whitespace-only](cases/description/whitespace-only/case.json) | blank-is-empty | not run | not run | not run | not run |
 | [encoding/bom](cases/encoding/bom/case.json) | not-frontmatter | not-frontmatter | not-frontmatter | not-frontmatter | strip-bom |
 | [name/non-ascii-letter](cases/name/non-ascii-letter/case.json) | unicode | not run | not run | not run | not run |
-| [name/quoted-trailing-space](cases/name/quoted-trailing-space/case.json) | trimmed | not run | not run | not run | not run |
 | [optional/allowed-tools-commas](cases/optional/allowed-tools-commas/case.json) | accept | not run | not run | not run | not run |
 | [optional/unknown-field](cases/optional/unknown-field/case.json) | reject | not run | not run | not run | not run |
 | [types/description-yes](cases/types/description-yes/case.json) | string | native | string | string | string |

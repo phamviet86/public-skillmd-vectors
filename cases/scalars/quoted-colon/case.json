@@ -20,6 +20,7 @@
     "fields": {
       "name": "demo-skill",
       "description": "Use this skill when: the user asks about PDFs"
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
   }
 }

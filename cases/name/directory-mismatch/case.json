@@ -26,6 +26,7 @@
       "name": "demo-skill",
       "description": "Formats commit messages. Use when writing a commit."
     },
-    "note": "The client guide says to warn and load."
+    "note": "The client guide says to warn and load.",
+    "body": "# Demo\n\nFollow the steps."
   }
 }

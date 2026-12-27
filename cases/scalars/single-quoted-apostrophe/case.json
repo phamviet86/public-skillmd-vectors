@@ -19,6 +19,7 @@
     "fields": {
       "name": "demo-skill",
       "description": "Checks the user's draft: tone and length."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
   }
 }

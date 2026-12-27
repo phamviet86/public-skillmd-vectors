@@ -23,6 +23,7 @@
     "fields": {
       "name": "demo-skill",
       "description": "Use when: reviewing code.\n# Not a comment.\n"
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
   }
 }

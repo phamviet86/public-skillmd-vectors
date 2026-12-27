@@ -38,7 +38,8 @@
             "version": "1.10"
           }
         },
-        "why": "The value is read as text."
+        "why": "The value is read as text.",
+        "body": "# Demo\n\nFollow the steps."
       },
       {
         "id": "native",
@@ -50,14 +51,14 @@
             "version": 1.1
           }
         },
-        "why": "The loader returns the number 1.1."
+        "why": "The loader returns the number 1.1.",
+        "body": "# Demo\n\nFollow the steps."
       },
       {
         "id": "reject",
         "verdict": "invalid",
         "reasons": [
-          "wrong-type",
-          "bad-name"
+          "wrong-type"
         ],
         "why": "The value is not a string, so the file is invalid."
       }

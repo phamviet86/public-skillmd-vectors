@@ -26,6 +26,7 @@
       "name": "demo-skill",
       "description": "`git` helper for commits."
     },
-    "note": "A loader may quote the value and retry."
+    "note": "A loader may quote the value and retry.",
+    "body": "# Demo\n\nFollow the steps."
   }
 }

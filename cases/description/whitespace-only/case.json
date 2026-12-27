@@ -21,16 +21,16 @@
   ],
   "expected": {
     "verdict": "unclear",
-    "why": "Three spaces are three characters, so the length rule is met. The specification does not say whether white space is trimmed before the non-empty check.",
+    "why": "Three spaces are three characters, so the length rule is met. The specification also says \"Non-empty\", and does not say whether text that is only white space counts as empty.",
     "readings": [
       {
-        "id": "trimmed",
+        "id": "blank-is-empty",
         "verdict": "invalid",
         "reasons": [
           "empty-value",
           "missing-field"
         ],
-        "why": "After trimming nothing is left."
+        "why": "White space alone is no description."
       },
       {
         "id": "literal",
@@ -39,7 +39,8 @@
           "name": "demo-skill",
           "description": "   "
         },
-        "why": "Three characters are within 1-1024."
+        "why": "Three characters are within 1-1024.",
+        "body": "# Demo\n\nFollow the steps."
       }
     ]
   }

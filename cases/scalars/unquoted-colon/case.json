@@ -26,6 +26,7 @@
       "name": "demo-skill",
       "description": "Use this skill when: the user asks about PDFs"
     },
-    "note": "The client guide suggests a retry that quotes such values."
+    "note": "The client guide suggests a retry that quotes such values.",
+    "body": "# Demo\n\nFollow the steps."
   }
 }

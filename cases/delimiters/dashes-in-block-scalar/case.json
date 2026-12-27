@@ -24,6 +24,7 @@
     "fields": {
       "name": "demo-skill",
       "description": "Splits files on\n---\nlines.\n"
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
   }
 }

@@ -25,7 +25,8 @@
           "name": "demo-skill",
           "description": "Formats commit messages. Use when writing a commit."
         },
-        "why": "The field is ignored or passed through."
+        "why": "The field is ignored or passed through.",
+        "body": "# Demo\n\nFollow the steps."
       },
       {
         "id": "reject",

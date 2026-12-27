@@ -26,6 +26,7 @@
       "name": "demo-skill",
       "description": "Second text."
     },
-    "note": "Many YAML libraries keep the last value. Some keep the first."
+    "note": "Many YAML libraries keep the last value. Some keep the first.",
+    "body": "# Demo\n\nFollow the steps."
   }
 }

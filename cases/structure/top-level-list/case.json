@@ -21,8 +21,7 @@
   "expected": {
     "verdict": "invalid",
     "reasons": [
-      "not-a-mapping",
-      "invalid-yaml"
+      "not-a-mapping"
     ]
   }
 }

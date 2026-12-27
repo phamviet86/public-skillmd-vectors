@@ -20,6 +20,7 @@
     "fields": {
       "name": "demo-skill",
       "description": "Prints \"ok\"\nand é."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
   }
 }

@@ -23,6 +23,7 @@
     "fields": {
       "name": "demo-skill",
       "description": "Read --- separated receipts."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
   }
 }

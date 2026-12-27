@@ -26,7 +26,8 @@
           "description": "Formats commit messages. Use when writing a commit.",
           "allowed-tools": "Read, Grep"
         },
-        "why": "Any string is accepted as it is."
+        "why": "Any string is accepted as it is.",
+        "body": "# Demo\n\nFollow the steps."
       },
       {
         "id": "reject",

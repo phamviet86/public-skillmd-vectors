@@ -22,9 +22,7 @@
     "verdict": "invalid",
     "reasons": [
       "missing-field",
-      "not-a-mapping",
-      "no-frontmatter",
-      "invalid-yaml"
+      "not-a-mapping"
     ]
   }
 }

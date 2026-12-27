@@ -28,6 +28,7 @@
         "author": "example-org",
         "version": "1.0"
       }
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
   }
 }

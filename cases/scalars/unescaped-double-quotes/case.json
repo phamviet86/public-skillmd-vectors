@@ -26,6 +26,7 @@
       "name": "demo-skill",
       "description": "Runs when the user says \"ship it\" in chat."
     },
-    "note": "A loader may take the text between the outer quotes."
+    "note": "A loader may take the text between the outer quotes.",
+    "body": "# Demo\n\nFollow the steps."
   }
 }

@@ -47,7 +47,8 @@ class CaseFiles(unittest.TestCase):
         one_reading = {**unclear["expected"], "readings": unclear["expected"]["readings"][:1]}
         broken = {
             "unknown reason": {**clear, "expected": {"verdict": "invalid", "reasons": ["nope"]}},
-            "valid without fields": {**clear, "expected": {"verdict": "valid"}},
+            "valid without fields": {**clear, "expected": {"verdict": "valid", "body": ""}},
+            "valid without body": {**clear, "expected": {"verdict": "valid", "fields": {}}},
             "clear case with readings": {**unclear, "spec": "clear"},
             "unclear case with a verdict": {**clear, "spec": "unclear"},
             "one reading": {**unclear, "expected": one_reading},
@@ -66,6 +67,24 @@ class CaseFiles(unittest.TestCase):
     def test_every_case_directory_is_complete(self):
         for directory in (ROOT / "cases").glob("*/*"):
             self.assertEqual(sorted(p.name for p in directory.iterdir()), ["SKILL.md", "case.json"], directory)
+
+    def test_reasons_fit_the_input(self):
+        # Well-formed YAML must not be called invalid YAML, and only a name can be a bad name.
+        for case_id in ("structure/top-level-list", "structure/no-space-after-colon"):
+            self.assertEqual(load(case_id)["expected"]["reasons"], ["not-a-mapping"])
+        for case_id in CASES:
+            expected = load(case_id)["expected"]
+            for result in [expected, *expected.get("readings", [])]:
+                if "bad-name" in result.get("reasons", []):
+                    self.assertIn("name", case_id.split("/")[0] + case_id.split("/")[1].split("-")[0], case_id)
+
+    def test_no_verdict_rests_on_the_client_guide_alone(self):
+        guide = "https://agentskills.io/client-implementation/"
+        for case_id in CASES:
+            urls = [r["url"] for r in load(case_id)["references"]]
+            self.assertTrue(any(not u.startswith(guide) for u in urls), case_id)
+        self.assertEqual(load("delimiters/unclosed")["spec"], "unclear")
+        self.assertEqual(load("name/quoted-trailing-space")["expected"]["verdict"], "invalid")
 
     def test_reading_ids_are_unique(self):
         for case_id in CASES:

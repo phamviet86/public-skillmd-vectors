@@ -20,6 +20,7 @@
       "name": "demo-skill",
       "description": "Formats commit messages. Use when writing a commit.",
       "allowed-tools": "Bash(git:*) Bash(jq:*) Read"
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
   }
 }

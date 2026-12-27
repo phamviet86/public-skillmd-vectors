@@ -27,6 +27,7 @@
       "name": "demo-skill",
       "description": "Formats commit messages. Use when writing a commit."
     },
-    "note": "A loader may treat the field as absent."
+    "note": "A loader may treat the field as absent.",
+    "body": "# Demo\n\nFollow the steps."
   }
 }

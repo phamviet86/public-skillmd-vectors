@@ -79,6 +79,7 @@ def main():
         "- PyYAML, js-yaml and yaml share one delimiter pattern that is ours. gray-matter finds the delimiters itself.",
         "- The Node loaders decode bytes the way `readFile(path, 'utf8')` does, which replaces bytes that are not UTF-8.",
         "  Their result for `encoding/latin-1` is about that step, not about the YAML library.",
+        "- \"Failed to answer\" counts crashes, timeouts and bad output.",
         "- Unclear cases are never counted for or against a loader.",
         "",
         "## Summary",
@@ -86,15 +87,15 @@ def main():
     ]
     rows = []
     for heading, package, _, level in ADAPTERS:
-        counts = run_vectors.summarize(runs[heading].values())
-        total = len(runs[heading]) - counts["unclear"]
-        errors = counts["crash"] + counts["timeout"] + counts["bad-output"]
+        summary = run_vectors.summarize(runs[heading].values())
+        clear, unclear = summary["clear"], summary["unclear"]
+        failures = [sum(part[kind] for kind in run_vectors.ADAPTER_FAILURES) for part in (clear, unclear)]
         note = {"skills-ref": f" (strictyaml {version('strictyaml')})", "gray-matter": f" (js-yaml {nested})"}
         rows.append(
-            [heading, version(package) + note.get(heading, ""), level or "all", f"{counts['agree']} of {total}"]
-            + [str(counts["disagree"]), str(errors), str(counts["unclear"])]
+            [heading, version(package) + note.get(heading, ""), level or "all", f"{clear['agree']} of {clear['total']}"]
+            + [str(clear["disagree"]), str(failures[0]), str(unclear["recorded"]), str(failures[1])]
         )
-    lines += table(["Loader", "Version", "Cases", "Clear cases that agree", "Disagree", "Crash", "Unclear"], rows)
+    lines += table(["Loader", "Version", "Cases", "Clear cases that agree", "Disagree", "Failed to answer", "Unclear cases recorded", "Failed to answer (unclear)"], rows)
 
     lines += ["", "## Clear cases with a disagreement", ""]
     clear = [c for c in cases if c["spec"] == "clear"]

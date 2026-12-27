@@ -30,7 +30,7 @@ def main():
         print('{"verdict": "invalid"}')
         return
     request = json.load(sys.stdin)
-    if mode in ("perfect", "opposite", "wrong-field", "lenient"):
+    if mode in ("perfect", "opposite", "wrong-field", "wrong-body", "no-body", "lenient"):
         cases = json.loads(BUNDLE.read_text(encoding="utf-8"))["cases"]
         case = next(c for c in cases if c["id"] == request["id"])
         answer = case["lenient"] if mode == "lenient" and "lenient" in case else perfect(case)
@@ -41,6 +41,10 @@ def main():
                 answer = {"verdict": "valid", "fields": {}}
         elif mode == "wrong-field" and answer["verdict"] == "valid":
             answer["fields"]["description"] = "something else"
+        elif mode == "wrong-body" and answer["verdict"] == "valid":
+            answer["body"] = "garbage"
+        elif mode == "no-body":
+            answer.pop("body", None)
         json.dump(answer, sys.stdout)
     elif mode == "crash":
         sys.exit("boom")

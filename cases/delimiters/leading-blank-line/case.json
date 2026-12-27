@@ -37,7 +37,8 @@
           "name": "demo-skill",
           "description": "Formats commit messages. Use when writing a commit."
         },
-        "why": "Blank lines before the opening delimiter are skipped."
+        "why": "Blank lines before the opening delimiter are skipped.",
+        "body": "# Demo\n\nFollow the steps."
       }
     ]
   }

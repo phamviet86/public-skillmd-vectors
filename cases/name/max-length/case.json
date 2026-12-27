@@ -20,6 +20,7 @@
     "fields": {
       "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
       "description": "Formats commit messages. Use when writing a commit."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
   }
 }

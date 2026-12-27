@@ -1,7 +1,7 @@
 {
   "id": "structure/no-space-after-colon",
   "title": "No space after the key colon",
-  "tests": "\"name:demo-skill\" is one piece of text, not a key and a value.",
+  "tests": "\"name:demo-skill\" is one piece of text, not a key and a value. The two lines form a single plain value.",
   "level": "load",
   "tags": [
     "colon"
@@ -17,7 +17,6 @@
   "expected": {
     "verdict": "invalid",
     "reasons": [
-      "invalid-yaml",
       "not-a-mapping"
     ]
   },
@@ -27,6 +26,7 @@
       "name": "demo-skill",
       "description": "Formats commit messages."
     },
-    "note": "A loader that splits lines on the first colon recovers both fields."
+    "note": "A loader that splits lines on the first colon recovers both fields.",
+    "body": "# Demo\n\nFollow the steps."
   }
 }

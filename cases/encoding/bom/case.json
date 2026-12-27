@@ -30,7 +30,8 @@
           "name": "demo-skill",
           "description": "Formats commit messages. Use when writing a commit."
         },
-        "why": "The mark is removed before the delimiter is looked for."
+        "why": "The mark is removed before the delimiter is looked for.",
+        "body": "# Demo\n\nFollow the steps."
       },
       {
         "id": "not-frontmatter",

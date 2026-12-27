@@ -29,7 +29,8 @@
           "name": "demo-skill",
           "description": "Formats commit messages. Use when writing a commit."
         },
-        "why": "Trailing white space on the delimiter line is ignored."
+        "why": "Trailing white space on the delimiter line is ignored.",
+        "body": "# Demo\n\nFollow the steps."
       },
       {
         "id": "does-not-close",

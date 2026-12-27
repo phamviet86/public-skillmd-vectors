@@ -34,10 +34,11 @@
       "description": "Optional. What a forgiving loader may recover. Never used for the verdict.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["verdict", "fields", "note"],
+      "required": ["verdict", "fields", "body", "note"],
       "properties": {
         "verdict": { "const": "valid" },
         "fields": { "$ref": "#/$defs/fields" },
+        "body": { "type": "string" },
         "note": { "type": "string", "minLength": 1 }
       }
     }
@@ -104,7 +105,7 @@
       "required": ["verdict"],
       "oneOf": [
         {
-          "required": ["fields"],
+          "required": ["fields", "body"],
           "properties": {
             "verdict": { "const": "valid" },
             "fields": { "$ref": "#/$defs/fields" },

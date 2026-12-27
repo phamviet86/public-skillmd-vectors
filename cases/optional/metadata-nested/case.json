@@ -32,6 +32,7 @@
         }
       }
     },
-    "note": "A loader may keep the nested mapping."
+    "note": "A loader may keep the nested mapping.",
+    "body": "# Demo\n\nFollow the steps."
   }
 }

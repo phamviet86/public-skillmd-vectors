@@ -30,6 +30,7 @@
         "sync": "on",
         "released": "2026-01-02"
       }
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
   }
 }

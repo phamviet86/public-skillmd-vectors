@@ -28,6 +28,7 @@
       "description": "Formats commit messages. Use when writing a commit.",
       "allowed-tools": "Read Grep"
     },
-    "note": "A loader may join the items with spaces."
+    "note": "A loader may join the items with spaces.",
+    "body": "# Demo\n\nFollow the steps."
   }
 }

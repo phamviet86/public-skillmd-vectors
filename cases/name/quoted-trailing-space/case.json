@@ -1,7 +1,7 @@
 {
   "id": "name/quoted-trailing-space",
   "title": "Space inside the quotes",
-  "tests": "Whether white space at the end of a quoted name makes it invalid.",
+  "tests": "The quotes make the space part of the value. A space is not an allowed character, and the value differs from the directory name.",
   "level": "rules",
   "tags": [
     "name",
@@ -9,11 +9,15 @@
     "whitespace"
   ],
   "directory": "demo-skill",
-  "spec": "unclear",
+  "spec": "clear",
   "references": [
     {
       "url": "https://agentskills.io/specification#name-field",
       "quote": "May only contain unicode lowercase alphanumeric characters (a-z, 0-9) and hyphens (-)"
+    },
+    {
+      "url": "https://agentskills.io/specification#name-field",
+      "quote": "Must match the parent directory name"
     },
     {
       "url": "https://yaml.org/spec/1.2.2/#731-double-quoted-style",
@@ -21,27 +25,19 @@
     }
   ],
   "expected": {
-    "verdict": "unclear",
-    "why": "The quotes make the space part of the value, and a space is not an allowed character. The specification does not say whether a loader trims the value before checking it.",
-    "readings": [
-      {
-        "id": "literal",
-        "verdict": "invalid",
-        "reasons": [
-          "bad-name",
-          "name-directory-mismatch"
-        ],
-        "why": "The value is checked as written."
-      },
-      {
-        "id": "trimmed",
-        "verdict": "valid",
-        "fields": {
-          "name": "demo-skill",
-          "description": "Formats commit messages. Use when writing a commit."
-        },
-        "why": "White space around the value is removed first."
-      }
+    "verdict": "invalid",
+    "reasons": [
+      "bad-name",
+      "name-directory-mismatch"
     ]
+  },
+  "lenient": {
+    "verdict": "valid",
+    "fields": {
+      "name": "demo-skill",
+      "description": "Formats commit messages. Use when writing a commit."
+    },
+    "note": "A loader may trim the value.",
+    "body": "# Demo\n\nFollow the steps."
   }
 }

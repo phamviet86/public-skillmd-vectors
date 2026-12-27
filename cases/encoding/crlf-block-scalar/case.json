@@ -25,6 +25,7 @@
     "fields": {
       "name": "demo-skill",
       "description": "First line.\nSecond line.\n"
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
   }
 }

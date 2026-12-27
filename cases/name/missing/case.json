@@ -27,6 +27,7 @@
       "name": "demo-skill",
       "description": "Formats commit messages. Use when writing a commit."
     },
-    "note": "A loader may use the directory name."
+    "note": "A loader may use the directory name.",
+    "body": "# Demo\n\nFollow the steps."
   }
 }

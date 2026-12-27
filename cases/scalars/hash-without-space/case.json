@@ -23,6 +23,7 @@
     "fields": {
       "name": "demo-skill",
       "description": "Reviews C# and F# code."
-    }
+    },
+    "body": "# Demo\n\nFollow the steps."
   }
 }
